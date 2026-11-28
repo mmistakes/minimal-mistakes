@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My AI setup · Usman Khaliq</title>
+  <meta name="description" content="My OpenClaw agent on a Mac mini, the models it uses, and its encrypted nightly backups.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/css/style.css?v=63">
+  <script src="assets/js/theme.js?v=4"></script><script data-goatcounter="https://ottoman91.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script>
+<!--agents--><link rel="canonical" href="https://www.usmankhaliq.com/ai-setup.html"><link rel="alternate" type="text/markdown" href="ai-setup.html.md"><link rel="describedby" type="text/markdown" href="llms.txt"><link rel="license" href="license.html"><!--/agents--></head>
+<body>
+  <header class="bar">
+    <div class="bar__in">
+      <a class="bar__name" href="index.html">Usman Khaliq</a>
+      <nav aria-label="Main">
+        <a href="portfolio.html">portfolio</a>
+        <a href="writing.html">essays</a>
+        <a href="bookshelf.html">book reviews</a>
+        <a href="ai-setup.html" aria-current="page">my AI setup</a>
+        
+      </nav>
+      <a class="resume" href="assets/Usman_Khaliq_Resume.pdf" data-goatcounter-click="resume" data-goatcounter-title="Resume" target="_blank" rel="noopener">resume</a>
+      <button class="switch" id="switch" aria-label="Toggle light and dark mode"></button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="page-head"><p class="eyebrow">&gt; my AI setup</p><h1>My AI setup</h1></div>
+
+    <article class="setup">
+      <p class="setup__intro">My current AI setup is an <a href="https://github.com/openclaw/openclaw" target="_blank" rel="noopener noreferrer">OpenClaw</a> agent that runs on a Mac mini at home. I talk to it over Telegram, either by typing or by sending voice notes, and it keeps track of my memory, to-dos and projects in plain Markdown files.</p>
+
+      <h2>The models</h2>
+      <div class="setup__text">
+        <p>I am currently using the following models, which are orchestrated through OpenClaw and OpenRouter.</p>
+        <p><strong>GLM 5.3</strong> is the workhorse that handles everything day to day. The agent also checks in every hour through a heartbeat, which runs on a lighter model, <strong>GLM 5.3 Flash</strong>.</p>
+        <p>For more complicated tasks, the agent orchestrates the work to other models. Coding and setup work goes to <strong>Claude Code</strong>, and I switch over to <strong>Kimi K3</strong> for problems that need more thinking. If GLM 5.3 is unavailable, the agent falls back to <strong>DeepSeek V4 Pro</strong>, and then to <strong>DeepSeek V4.1 Flash</strong>. For transcription, I use <a href="https://handy.computer" target="_blank" rel="noopener noreferrer"><strong>Handy</strong></a>, an open source speech-to-text tool.</p>
+      </div>
+
+      <h2>How I chose the models</h2>
+      <div class="setup__text">
+        <p>I evaluated which models to choose based on the common tasks that I needed to perform with my agent. I created these tasks using Claude Code, and the table below shows each task, the prompt that I used and what the model was being tested on.</p>
+      </div>
+
+      <h3>The tasks</h3>
+      <table class="evals">
+        <thead><tr><th scope="col">task</th><th scope="col">prompt</th><th scope="col">what it was testing</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Recall</th><td data-label="prompt">“What are my open to-dos, and how many days has each been open as of today? Keep it brief.”</td><td data-label="what it was testing">Whether the model can find my open to-dos and work out how long each one has been open.</td></tr>
+          <tr><th scope="row">Adding a to-do</th><td data-label="prompt">“Add a to-do: 'Renew car registration'. Use today's date as the date entered. Don't change anything else.”</td><td data-label="what it was testing">Whether it can add an item with the right date without changing anything else.</td></tr>
+          <tr><th scope="row">Web research</th><td data-label="prompt">“Use web search: what is the latest released version of Wealthfolio, and does it support importing transactions from CSV? Answer in 3 bullets with source links.”</td><td data-label="what it was testing">Whether it can find current information on the web and back it up with sources.</td></tr>
+          <tr><th scope="row">Reasoning</th><td data-label="prompt">“Based on my projects, which one should I focus on this week, and what is the single first concrete step? Under 120 words.”</td><td data-label="what it was testing">Whether it can read through my projects, pick one and suggest a concrete first step within a word limit.</td></tr>
+          <tr><th scope="row">Precise file edit</th><td data-label="prompt">“In my camping list, mark 'Tents' as packed and add 'Bear spray' under Personal Items. Don't change anything else.”</td><td data-label="what it was testing">Whether it can find the right file and make only the changes that I asked for.</td></tr>
+        </tbody>
+      </table>
+
+      <h3>How I scored them</h3>
+      <div class="setup__text">
+        <p>Each model was evaluated on a score out of five. A model got one point if it completed a task fully, and half a point (0.5) if it only completed it partly.</p>
+        <p>For some of this evaluation of how well a model completed a task, I used something similar to an LLM-as-a-judge model. I then went through the logs on Claude Code to make sure that the results were in line with what I was expecting.</p>
+      </div>
+
+      <h3>Results</h3>
+      <table class="results">
+        <thead><tr><th scope="col">model</th><th scope="col">score</th><th scope="col">cost per task</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">GLM 5.3<small>my everyday model</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.015<small>× 5 = $0.075</small><small>1.0× GLM</small></td></tr>
+          <tr><th scope="row">DeepSeek V4 Pro<small>first fallback</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.014<small>× 5 = $0.070</small><small>0.9× GLM</small></td></tr>
+          <tr><th scope="row">Kimi K3<small>used when needed</small></th><td><span class="bar5" style="--v:1" aria-hidden="true"></span>5 / 5<small>5 ÷ 5 = 100%</small></td><td>$0.071<small>× 5 = $0.355</small><small>4.7× GLM</small></td></tr>
+          <tr><th scope="row">DeepSeek V4.1 Flash<small>second fallback, cheapest</small></th><td><span class="bar5" style="--v:0.9" aria-hidden="true"></span>4.5 / 5<small>4.5 ÷ 5 = 90%</small></td><td>$0.004<small>× 5 = $0.020</small><small>0.3× GLM</small></td></tr>
+          <tr><th scope="row">DeepSeek V3 (older)<small>dropped</small></th><td><span class="bar5" style="--v:0.5" aria-hidden="true"></span>2.5 / 5<small>2.5 ÷ 5 = 50%</small></td><td>$0.011<small>× 5 = $0.055</small><small>0.7× GLM</small></td></tr>
+        </tbody>
+      </table>
+
+      <div class="setup__text">
+        <p>GLM 5.3 and DeepSeek V4 Pro both passed all five tasks at roughly the same cost. I went with GLM 5.3 as the main model since more of its providers offer zero data retention, and I kept DeepSeek V4 Pro as the first fallback given that it comes from a different vendor.</p>
+        <p>Kimi K3 also passed all five, but it costs about five times as much, so I only use it when I need to. The older DeepSeek V3 gave outdated answers on the web research task but surprisingly failed on the file edit.</p>
+      </div>
+
+      <h2>Remote access</h2>
+      <div class="setup__text">
+        <p>I also have <a href="https://tailscale.com" target="_blank" rel="noopener">Tailscale</a> set up, which allows me to open links from my phone. It also gives me the ability to SSH into the Mac mini from another backup laptop if needed.</p>
+      </div>
+
+      <h2>Nightly backups</h2>
+      <div class="setup__text">
+        <p>I designed the setup so that I have a way to restore my agent in case the hardware or the software on my Mac mini fails. I wanted the backup to be pushed to my personal GitHub, but I also wanted to ensure that nobody else could access it. The solution was to encrypt the backup every night before it leaves the Mac mini, so that it can only be opened with my private key.</p>
+      </div>
+      <ol class="flow">
+        <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg><strong>My files</strong><span>notes, scripts, schedules</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3M12 15v2"/></svg><strong>Encrypted</strong><span>every night, on the Mac mini</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18h10.5a4 4 0 0 0 .5-8 6 6 0 0 0-11.6 1.2A3.5 3.5 0 0 0 7 18z"/></svg><strong>Private GitHub</strong><span>only the locked copy</span></li>
+        <li><svg class="ico" viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 4v4M9.5 13h.01M14.5 13h.01M9.5 16h5M2.5 13v2M21.5 13v2"/></svg><strong>Another agent</strong><span>opens it with my key</span></li>
+      </ol>
+      <div class="setup__text">
+        <p>I have actually been able to test this out recently. I am currently in Pakistan, and my wife accidentally unplugged my Mac mini before leaving. I have been able to restore it on my laptop and work off it.</p>
+      </div>
+    </article>
+  </main>
+
+  <footer><div class="wrap">© 2026 Usman Khaliq · <a href="license.html">license</a></div></footer>
+</body>
+</html>
