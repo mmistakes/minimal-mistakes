@@ -1,6 +1,6 @@
 # Usman Khaliq
 
-> I'm a Staff Data Scientist at Intuit (prev @ Coinbase, Overjet). I use machine learning, causal inference and human-centered design to create delightful product experiences.
+> I'm a Staff Data Scientist at Intuit (prev @ Coinbase, Overjet), based in San Francisco. I use machine learning, causal inference and human-centered design to create delightful product experiences.
 
 ## Pages
 

@@ -4,7 +4,7 @@
 
 # Hello!
 
-I'm a Staff Data Scientist at [Intuit](https://www.intuit.com/) (prev @ [Coinbase](https://www.coinbase.com/), [Overjet](https://www.overjet.ai/)). I use machine learning, causal inference and human-centered design to create delightful product experiences.
+I'm a Staff Data Scientist at [Intuit](https://www.intuit.com/) (prev @ [Coinbase](https://www.coinbase.com/), [Overjet](https://www.overjet.ai/)), based in San Francisco. I use machine learning, causal inference and human-centered design to create delightful product experiences.
 
 - Graduated from the [Design Impact](https://dschool.stanford.edu/study/graduate-degree) program at Stanford, mentored by [David Kelley](https://www.ideo.com/people/david-kelley) on improving service delivery for pediatric patients at the Stanford Children's Hospital.
 - Part of the [Data Lab](https://datalab.stanford.edu/) at Stanford (taught by [Hadley Wickham](https://substack.hadley.nz/), Chief Scientist at Posit), gaining extensive proficiency in the data science stack.
