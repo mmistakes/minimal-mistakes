@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notes on Foundational Large Language Models and Text Generation · Usman Khaliq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=63"><script src="../assets/js/theme.js?v=4"></script><script data-goatcounter="https://ottoman91.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script><script src="../assets/js/zoom.js?v=1"></script><!--agents--><link rel="canonical" href="https://www.usmankhaliq.com/writing/notes-on-foundational-large-language-models-and-text-generat.html"><link rel="alternate" type="text/markdown" href="notes-on-foundational-large-language-models-and-text-generat.html.md"><link rel="describedby" type="text/markdown" href="../llms.txt"><link rel="license" href="../license.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Notes on Foundational Large Language Models and Text Generation", "url": "https://www.usmankhaliq.com/writing/notes-on-foundational-large-language-models-and-text-generat.html", "author": {"@type": "Person", "name": "Usman Khaliq", "url": "https://www.usmankhaliq.com/"}, "datePublished": "2024-11"}</script><!--/agents--></head><body>
+<header class="bar"><div class="bar__in"><a class="bar__name" href="../index.html">Usman Khaliq</a>
+<nav aria-label="Main"><a href="../portfolio.html">portfolio</a><a href="../writing.html" aria-current="page">essays</a><a href="../bookshelf.html">book reviews</a><a href="../ai-setup.html">my AI setup</a></nav>
+<a class="resume" href="../assets/Usman_Khaliq_Resume.pdf" data-goatcounter-click="resume" data-goatcounter-title="Resume" target="_blank" rel="noopener">resume</a><button class="switch" id="switch" aria-label="Toggle light and dark mode"></button></div></header>
+<main class="wrap"><article class="article piece">
+<p class="eyebrow">&gt; <a href="../writing.html">essays</a> / notes-on-foundational-large-language-models-and-text-generat</p>
+<h1>Notes on Foundational Large Language Models and Text Generation</h1>
+<p class="by">Nov 2024</p>
+<p>Notes from Google's <a href="https://www.kaggle.com/whitepaper-foundational-llm-and-text-generation" target="_blank" rel="noopener">Foundational Large Language Models &amp; Text Generation</a> white paper (part of the Kaggle/Google deep dive LLM course).</p>
+<h3>Fine-tuning methods</h3>
+<ol><li><strong>Supervised fine-tuning</strong><ul><li>Give an LLM a crash course designed for a specific task. E.g. to make it a whiz at summarizing research papers, train it on papers and their summaries.</li></ul></li><li><strong>Reinforcement learning from human feedback (RLHF)</strong><ul><li>Use human feedback to train a reward model (a judge that tells whether an LLM response is good or bad).</li></ul></li><li><strong>Parameter-efficient fine-tuning (PEFT)</strong><ul><li>Tackles a real-world problem: instead of retraining the whole model, retrain only special modules of it.</li></ul></li></ol>
+<h3>Prompt engineering</h3>
+<p>How do we talk to the LLM? We give it a clear recipe. The way we phrase our prompts can make a world of difference.</p>
+<ul><li><strong>Zero-shot:</strong> give it a task and ask for a response.</li><li><strong>Few-shot:</strong> give it a few examples.</li><li><strong>Chain of thought:</strong> tell it to do the task step by step.</li></ul>
+<h3>Sampling techniques</h3>
+<p>These control how the LLM picks the next word, and its style.</p>
+<ul><li><strong>Greedy search</strong></li><li><strong>Random sampling:</strong> throws in some unpredictability</li><li><strong>Temperature sampling:</strong> balances predictability and creativity</li></ul>
+<h3>Inference optimization: making inference better</h3>
+<ul><li><strong>Quantization:</strong> streamlines the model's internal calculations (lower-precision numbers, or “shorthands”)</li><li><strong>Distillation:</strong> trains a smaller, faster “student” model that mimics the “teacher” model</li><li><strong>Output-preserving methods:</strong> guarantee that the model's performance remains unchanged<ul><li><strong>Prefix caching:</strong> important for chatbots and other cases that need to save previous answers</li><li><strong>Speculative decoding:</strong> like having a team of assistants working in parallel</li></ul></li></ul>
+<h3>Most exciting applications</h3>
+<ol><li>Code generation</li><li>Machine translation</li><li>Creative content generation</li><li>Reasoning about abstract math problems</li><li>Translating languages</li></ol>
+</article></main>
+<footer><div class="wrap">© 2026 Usman Khaliq · <a href="../license.html">license</a></div></footer></body></html>

@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accessing Google Cloud Storage buckets from a Colab notebook running R · Usman Khaliq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=63"><script src="../assets/js/theme.js?v=4"></script><script data-goatcounter="https://ottoman91.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script><script src="../assets/js/zoom.js?v=1"></script><!--agents--><link rel="canonical" href="https://www.usmankhaliq.com/writing/accessing-google-cloud-storage-buckets-from-a-colab-notebook.html"><link rel="alternate" type="text/markdown" href="accessing-google-cloud-storage-buckets-from-a-colab-notebook.html.md"><link rel="describedby" type="text/markdown" href="../llms.txt"><link rel="license" href="../license.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Accessing Google Cloud Storage buckets from a Colab notebook running R", "url": "https://www.usmankhaliq.com/writing/accessing-google-cloud-storage-buckets-from-a-colab-notebook.html", "author": {"@type": "Person", "name": "Usman Khaliq", "url": "https://www.usmankhaliq.com/"}, "datePublished": "2020-06"}</script><!--/agents--></head><body>
+<header class="bar"><div class="bar__in"><a class="bar__name" href="../index.html">Usman Khaliq</a>
+<nav aria-label="Main"><a href="../portfolio.html">portfolio</a><a href="../writing.html" aria-current="page">essays</a><a href="../bookshelf.html">book reviews</a><a href="../ai-setup.html">my AI setup</a></nav>
+<a class="resume" href="../assets/Usman_Khaliq_Resume.pdf" data-goatcounter-click="resume" data-goatcounter-title="Resume" target="_blank" rel="noopener">resume</a><button class="switch" id="switch" aria-label="Toggle light and dark mode"></button></div></header>
+<main class="wrap"><article class="article piece">
+<p class="eyebrow">&gt; <a href="../writing.html">essays</a> / accessing-google-cloud-storage-buckets-from-a-colab-notebook</p>
+<h1>Accessing Google Cloud Storage buckets from a Colab notebook running R</h1>
+<p class="by">Jun 2020</p>
+<p>Last week, I set up a Google Colab notebook running R (my preferred language for data exploration and early-stage EDA). I wanted to access some buckets from a Google Cloud Platform (GCP) project that was being hosted on my company’s GCP platform. I used the <code>googleCloudStorageR</code> library written by <a href="https://code.markedmondson.me/" target="_blank" rel="noopener">Mark Edmondson</a>.</p>
+<p>In the documentation for the package, they specified downloading a service account JSON file from a GCP project, which would then be referenced by the library for connecting to the GCP project and accessing the buckets. However, since I wanted this notebook to be easily shared by other people across my organization, I did not want to access a JSON file that had the access keys for the API and which would need to be saved along with the Colab notebook. Instead, I wanted to connect and authenticate with the GCP project interactively and in real-time from the Colab notebook, which would allow anyone with the correct credentials for my organization’s GCP project to run the notebook on their own.</p>
+<p>This seemingly simple workaround took longer than I had thought it would. With ample help from Marc, I was able to solve this issue using the code snippet below:</p>
+<pre class="wide"><code>install.packages(&quot;httr&quot;)
+install.packages(&quot;R.utils&quot;)
+install.packages(&quot;googleCloudStorageR&quot;)
+if (file.exists(&quot;/usr/local/lib/python3.6/dist-packages/google/colab/_ipython.py&quot;)) {
+  library(R.utils)
+  library(httr)
+  reassignInPackage(&quot;is_interactive&quot;, pkgName = &quot;httr&quot;, function() return(TRUE))
+}
+options(
+  rlang_interactive = TRUE,
+  gargle_oauth_email = &quot;email_address&quot;,
+  gargle_oauth_cache = TRUE
+)
+tt &lt;- gargle::token_fetch(scopes = &quot;https://www.googleapis.com/auth/cloud-platform&quot;)
+googleAuthR::gar_auth(token = tt)</code></pre>
+</article></main>
+<footer><div class="wrap">© 2026 Usman Khaliq · <a href="../license.html">license</a></div></footer></body></html>

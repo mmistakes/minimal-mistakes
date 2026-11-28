@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Removing a Homebrew package and all of its dependencies · Usman Khaliq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Lora:ital,wght@0,400;0,600;1,400&family=Space+Grotesk:wght@500;700&display=swap">
+<link rel="stylesheet" href="../assets/css/style.css?v=63"><script src="../assets/js/theme.js?v=4"></script><script data-goatcounter="https://ottoman91.goatcounter.com/count" async src="https://gc.zgo.at/count.v5.js" crossorigin="anonymous" integrity="sha384-atnOLvQb9t+jTSipvd75X2yginT4PjVbqDdlJAmxMm+wYElFmeR6EmLP5bYeoRVQ"></script><script src="../assets/js/zoom.js?v=1"></script><!--agents--><link rel="canonical" href="https://www.usmankhaliq.com/writing/removing-a-homebrew-package-and-all-of-its-dependencies.html"><link rel="alternate" type="text/markdown" href="removing-a-homebrew-package-and-all-of-its-dependencies.html.md"><link rel="describedby" type="text/markdown" href="../llms.txt"><link rel="license" href="../license.html"><script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Removing a Homebrew package and all of its dependencies", "url": "https://www.usmankhaliq.com/writing/removing-a-homebrew-package-and-all-of-its-dependencies.html", "author": {"@type": "Person", "name": "Usman Khaliq", "url": "https://www.usmankhaliq.com/"}, "datePublished": "2020-06"}</script><!--/agents--></head><body>
+<header class="bar"><div class="bar__in"><a class="bar__name" href="../index.html">Usman Khaliq</a>
+<nav aria-label="Main"><a href="../portfolio.html">portfolio</a><a href="../writing.html" aria-current="page">essays</a><a href="../bookshelf.html">book reviews</a><a href="../ai-setup.html">my AI setup</a></nav>
+<a class="resume" href="../assets/Usman_Khaliq_Resume.pdf" data-goatcounter-click="resume" data-goatcounter-title="Resume" target="_blank" rel="noopener">resume</a><button class="switch" id="switch" aria-label="Toggle light and dark mode"></button></div></header>
+<main class="wrap"><article class="article piece">
+<p class="eyebrow">&gt; <a href="../writing.html">essays</a> / removing-a-homebrew-package-and-all-of-its-dependencies</p>
+<h1>Removing a Homebrew package and all of its dependencies</h1>
+<p class="by">Jun 2020</p>
+<p>Homebrew is an excellent command line package management tool for macOS, and it is rightly proclaimed as “The missing package manager for macOS”, as stated on its official website. However, a few days ago, I came across an urgent task which I had not addressed before, namely, how to cleanly and completely remove a package installed from Homebrew, along with all of its dependencies. A quick online search rendered the following approach on Stack Overflow, which included using an external command called brew rmtree, which was to be executed as follows:</p>
+<pre class="wide"><code>
+brew tap beeftornado/rmtree
+brew rmtree &lt;package&gt;</code></pre>
+<p>However, for some reason, when I ran this command, brew took an insanely long time to update. I am not quite sure what the error was, but it was most probably due to my crappy internet connection. Nevertheless, I came across another method for achieving this task on the same Stack Overflow answer thread. I found this method to be easier and way quicker, although it did take me a while to figure out how to run external brew scripts and the configurations that need to be made to run them. To save others the hassle and time of understanding how the configuration would need to be set up, I am highlighting the steps followed below:</p>
+<ol><li>Download the brew_clean script from <a href="https://gist.github.com/cskeeters/10ff1295bca93808213d" target="_blank" rel="noopener">this</a> GitHub repo</li><li>Once you have unzipped the downloaded file, copy the brew_clean script to /usr/local/bin. This would ensure that the script is global.</li><li>Make the script executable by running the following command in the /usr/local/bin directory:</li></ol>
+<pre class="wide"><code>sudo chmod +x brew_clean</code></pre>
+<ol start="4"><li>Run the following command in your directory of choice to generate a file that contains the list of all brew packages installed on your machine:</li></ol>
+<pre class="wide"><code>brew leaves &gt; brew_packages</code></pre>
+<ol start="5"><li>Open the brew_packages file using your favourite text editor (which is nano in my case for such small tasks). In the file, delete the name of the package you want to remove. Save and close the file.</li><li>Run the following command to allow brew_clean to remove the package you deleted from the brew_packages file:</li></ol>
+<pre class="wide"><code>brew_clean brew_packages</code></pre>
+<p>And there you have it. You can verify that the package has indeed been deleted by moving to the /usr/local/Cellar directory. The package that you just deleted would no longer be listed in the directory. Hope this helped. Happy coding and creating awesome software solutions for the world!</p>
+</article></main>
+<footer><div class="wrap">© 2026 Usman Khaliq · <a href="../license.html">license</a></div></footer></body></html>

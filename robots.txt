@@ -1,0 +1,14 @@
+# Crawlers that collect content for training AI models may not crawl this site.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Amazonbot
+Disallow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://www.usmankhaliq.com/sitemap.xml
