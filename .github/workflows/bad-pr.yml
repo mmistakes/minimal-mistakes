@@ -26,19 +26,23 @@ jobs:
         run: |
           require "yaml"
 
-          config = YAML.safe_load(File.read("_config.yml"), aliases: true) || {}
-          customized = !config.fetch("url", nil).nil?
+          customized = if File.exist?("_config.yml")
+            config = YAML.safe_load_file("_config.yml", aliases: true) || {}
+            !config.fetch("url", nil).nil?
+          else
+            true
+          end
           File.open(ENV.fetch("GITHUB_OUTPUT"), "a") do |file|
             file.puts("customized=#{customized}")
           end
       - uses: actions-ecosystem/action-add-labels@v1
-        if: steps.config.outputs.customized == 'false'
+        if: steps.config.outputs.customized == 'true'
         with:
           labels: |
             Type: Invalid
             Type: Spam
       - uses: superbrothers/close-pull-request@v3
-        if: steps.config.outputs.customized == 'false'
+        if: steps.config.outputs.customized == 'true'
         with:
           # Optional. Post an issue comment just before closing a pull request.
           comment: |
@@ -47,7 +51,7 @@ jobs:
               [1]: https://mmistakes.github.io/minimal-mistakes/
               [2]: https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/about-pull-requests
       - uses: sudo-bot/action-pull-request-lock@v2
-        if: steps.config.outputs.customized == 'false'
+        if: steps.config.outputs.customized == 'true'
         with:
           github-token: ${{ github.token }}
           number: ${{ github.event.pull_request.number }}
