@@ -5,7 +5,7 @@ permalink: "/docs/history/"
 excerpt: Change log of enhancements and bug fixes made to the theme.
 sidebar:
   nav: docs
-last_modified_at: '2026-10-09T16:31:57+08:00'
+last_modified_at: '2026-12-03T15:05:05+08:00'
 toc: false
 ---
 
@@ -24,6 +24,7 @@ toc: false
 ### Bug Fixes
 
 - Fix `.page__content :first-child` from #5103 removes the top margin of nested first children. [#5538](https://github.com/mmistakes/minimal-mistakes/issues/5538)
+- Fix broken sidebar image URL in layouts guide [#5533](https://github.com/mmistakes/minimal-mistakes/issues/5533)
 
 ## [4.28.1](https://github.com/mmistakes/minimal-mistakes/releases/tag/4.28.1)
 

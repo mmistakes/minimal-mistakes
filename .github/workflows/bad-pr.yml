@@ -22,15 +22,18 @@ jobs:
           sparse-checkout: |
             _config.yml
       - id: config
+        env:
+          HEAD_REPOSITORY: ${{ github.event.pull_request.head.repo.name }}
         shell: ruby {0}
         run: |
           require "yaml"
 
-          customized = if File.exist?("_config.yml")
+          pages_repository = ENV.fetch("HEAD_REPOSITORY").downcase.end_with?(".github.io")
+          customized = if pages_repository || !File.exist?("_config.yml")
+            true
+          else
             config = YAML.safe_load_file("_config.yml", aliases: true) || {}
             !config.fetch("url", nil).nil?
-          else
-            true
           end
           File.open(ENV.fetch("GITHUB_OUTPUT"), "a") do |file|
             file.puts("customized=#{customized}")
