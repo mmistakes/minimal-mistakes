@@ -1,6 +1,7 @@
 source "https://rubygems.org"
 
-gem "github-pages", group: :jekyll_plugins
+# Avoid Bundler falling back to older releases that pull in CommonMarker 0.17.
+gem "github-pages", ">= 232", group: :jekyll_plugins
 gem "minimal-mistakes-jekyll", path: ".."
 gem "rake"
 
