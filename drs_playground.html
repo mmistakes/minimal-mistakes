@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Diff Risk Playground</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400;700&display=swap">
+<style>
+/* VOICE: a lab bench for a lecture: clear, a little playful, exact.
+   IDEA: a code-review console: a dependency map of a small service, two diffs on the bench, a gate below.
+   PICTURE: the clickable code network coloured by centrality, with the blast radius lit up; live risk meters under it.
+   COLOUR and TYPE: paper and ink, hot orange for risk, blue for the second diff; Space Grotesk + Inter, mono for code names.
+   LAYOUT: title, network band, A | verdict | B bench, gate band, notes. */
+:root{color-scheme:light dark;--bg:light-dark(#F6F4EE,#10151F);--card:light-dark(#FFFFFF,#18202E);--ink:light-dark(#121A2B,#EEF1F6);--soft:light-dark(#4A5568,#AEB8CA);--line:light-dark(#DCD6C8,#2A3447);--risk:#E2621B;--riskt:light-dark(#B4490C,#F08A4B);--b:light-dark(#2F5FB3,#7FA6EE);--ok:light-dark(#2E7D4F,#6CCB95);--node:light-dark(#FBFAF6,#1F2838)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;line-height:1.08;margin:0;text-wrap:balance}
+.band{padding:clamp(20px,3.5vw,44px) max(4vw,16px)}
+.mono{font-family:'JetBrains Mono',monospace}.muted{color:var(--soft)}
+button,select{font:600 15px Inter,Arial,sans-serif;min-height:44px;padding:6px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid var(--risk);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between;padding-bottom:0}
+.top h1{font-size:clamp(30px,4vw,46px)}.top p{margin:6px 0 0;max-width:64ch}
+.tog{display:flex;gap:18px;flex-wrap:wrap}
+.tog label{display:flex;gap:8px;align-items:center;font-weight:600;cursor:pointer;min-height:44px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--risk)}
+</style>
+<header class="band top">
+<div>
+<h1>Diff Risk Playground</h1>
+<p class="muted">Explore where code sits in its network, then score two diffs and see which one a change-risk model thinks is riskier, and why. Toy model with invented coefficients, a toy service and 20,000 synthetic diffs; not Meta’s DRS.</p>
+</div>
+<div class="tog">
+<label><input type="checkbox" id="net" checked> Model uses network features</label>
+<label><input type="checkbox" id="teach"> Teacher mode: show toy ground truth</label>
+</div>
+</header>
+
+<style>
+.netw{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:24px;align-items:start}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.graph{position:relative;aspect-ratio:16/9;min-height:300px}
+.graph svg{position:absolute;inset:0;width:100%;height:100%}
+.graph .n{cursor:pointer}.graph .n:focus-visible rect{stroke:var(--risk);stroke-width:4}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0}
+.seg button{min-height:38px;padding:4px 12px;border-radius:999px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.side h2{font-size:24px}.kv{display:grid;grid-template-columns:1fr auto;gap:6px 12px;margin:12px 0;font-size:15px}
+.kv b{font:700 16px 'JetBrains Mono',monospace;text-align:right}
+.side .row{display:flex;gap:8px;flex-wrap:wrap}
+.hint{font-size:14px;margin:8px 0 0}
+.explain{margin-top:16px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;border-top:1px solid var(--line);padding-top:16px}
+.explain h3{font-size:22px;margin:0 0 6px}.explain p{margin:0 0 10px}.explain .f{font:15px/1.5 'JetBrains Mono',monospace;background:light-dark(#EFEBE2,#222B3B);padding:10px 12px;border-radius:10px;overflow-x:auto;margin:0 0 10px}
+.explain ol{margin:4px 0 0;padding-left:22px}.explain li{margin:2px 0}.explain .tag{font-size:13px;font-weight:700;letter-spacing:.02em;color:var(--riskt)}
+@media(max-width:800px){.explain{grid-template-columns:1fr}}
+@media(max-width:900px){.netw{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-bottom:0">
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+<div><h2 style="font-size:clamp(24px,3vw,32px)">1 · The code network: centrality and blast radius</h2>
+<p class="muted" style="margin:6px 0 0">A toy service. Arrows run from caller to callee. Click a file to change it: everything that depends on it lights up.</p></div>
+<div class="seg" role="group" aria-label="Colour files by">
+<button data-m="blast" aria-pressed="true">Blast radius</button><button data-m="deg" aria-pressed="false">Degree</button><button data-m="katz" aria-pressed="false">Katz</button><button data-m="pr" aria-pressed="false">PageRank</button>
+</div>
+</div>
+<div class="netw" style="margin-top:12px">
+<div>
+<div class="graph"><svg id="netsvg" role="img" aria-label="Dependency network of a toy service: user-interface files call API files, which call auth and feed logic, which call database and utility files. Developers Ana, Bruno and Carla are linked to the files they have changed."></svg></div>
+<p class="hint muted" id="legend"></p>
+</div>
+<aside class="side" aria-live="polite">
+<h2 class="mono" id="sel">db/query</h2>
+<div class="kv" id="kv"></div>
+<label for="who" style="font-size:15px;font-weight:600">Who writes the diff?</label>
+<select id="who" style="width:100%;margin:6px 0 12px"></select>
+<div class="row"><button id="toA">Use as Diff A</button><button id="toB">Use as Diff B</button></div>
+<p class="hint muted">Sends the file’s blast radius, core flag and past-SEV flag, plus the author’s centrality, into the diff below.</p>
+<div class="row" style="margin-top:12px"><button id="edit" aria-pressed="false">Edit calls</button><button id="reset">Reset network</button></div>
+<p class="hint muted" id="editHint" hidden>Edit mode: click a caller, then a callee, to add or remove that call.</p>
+</aside>
+</div>
+<div class="explain" id="explain" aria-live="polite"></div>
+</div>
+</section>
+
+<style>
+.bench{display:grid;grid-template-columns:minmax(0,1fr) 220px minmax(0,1fr);gap:20px;align-items:start}
+.card h3{font-size:24px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.card[data-k=B] h3 .k{color:var(--b)}.card[data-k=A] h3 .k{color:var(--riskt)}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;margin-top:10px}
+.ctl label{font-size:15px}.ctl output{font:600 15px 'JetBrains Mono',monospace;text-align:right}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--risk);height:28px}
+.card[data-k=B] input{accent-color:var(--b)}
+.ctl.net label::after{content:" · network";color:var(--soft);font-size:13px}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:0 12px;margin-top:8px}
+.flags label{display:flex;gap:8px;align-items:center;font-size:15px;min-height:40px;cursor:pointer}
+.meter{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+.score{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.score b{font:700 clamp(40px,5vw,56px)/1 'Space Grotesk',Arial,sans-serif}
+.card[data-k=A] .score b{color:var(--riskt)}.card[data-k=B] .score b{color:var(--b)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line)}
+.chip.on{background:var(--risk);border-color:var(--risk);color:#121A2B}
+.why{display:grid;gap:4px;margin-top:8px}
+.wr{display:grid;grid-template-columns:150px minmax(0,1fr) 56px;gap:8px;align-items:center;font-size:13px}
+.wr .bar{height:12px;position:relative;background:light-dark(#EFEBE2,#222B3B);border-radius:6px}
+.wr .bar i{position:absolute;top:0;bottom:0;border-radius:6px}
+.wr .bar::after{content:"";position:absolute;left:50%;top:-3px;bottom:-3px;width:1px;background:var(--soft)}
+.wr span:last-child{text-align:right;font-family:'JetBrains Mono',monospace}
+.truth{margin-top:10px;font-size:14px;padding:8px 12px;border-radius:10px;background:light-dark(#EFEBE2,#222B3B);display:none}
+.teach .truth{display:block}
+.mid{position:sticky;top:12px;text-align:center;display:flex;flex-direction:column;gap:12px;padding-top:36px}
+.mid .vs{font:700 20px 'Space Grotesk',Arial,sans-serif;margin:0}
+.mid .odds{font:700 42px/1 'Space Grotesk',Arial,sans-serif;margin:0}
+.mid .warn{font-size:14px;font-weight:600;color:var(--riskt);display:none;margin:0}
+.teach .mid .warn.show{display:block}
+@media(max-width:900px){.bench{grid-template-columns:1fr}.mid{position:static;padding-top:20px;order:-1}}
+</style>
+<main class="band">
+<h2 style="font-size:clamp(24px,3vw,32px);margin-bottom:14px">2 · Two diffs on the bench</h2>
+<div class="bench">
+<section class="card" data-k="A" id="cA"></section>
+<aside class="mid card" aria-live="polite">
+<p class="vs">Riskier, says the model</p>
+<p class="odds" id="who2">–</p>
+<p class="muted" id="by" style="margin:0"></p>
+<p class="warn" id="disagree">Ground truth disagrees: the model is fooled by something.</p>
+<button id="swap">Swap A ⇄ B</button>
+</aside>
+<section class="card" data-k="B" id="cB"></section>
+</div>
+</main>
+
+<style>
+.gate{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.stat{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.stat b{font:700 22px 'JetBrains Mono',monospace}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend span::before{content:"";display:inline-block;width:18px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+.tier{min-height:40px;padding:6px 12px;border-radius:999px;font-size:14px}
+@media(max-width:800px){.gate{grid-template-columns:1fr}}
+</style>
+<section class="band" style="padding-top:0">
+<div class="card gate">
+<div>
+<h2 style="font-size:clamp(24px,3vw,32px)">3 · The gate: what do network features buy?</h2>
+<p class="muted">Rank all 20,000 synthetic diffs by model score and hold back the top slice.</p>
+<div class="ctl"><label for="g">Gating rate</label><output id="gv">10%</output><input type="range" id="g" min="1" max="60" value="10"></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px">
+<button class="tier" data-g="5">Weekend 5%</button><button class="tier" data-g="10">Yellow 10%</button><button class="tier" data-g="27">Experts’ 27%</button><button class="tier" data-g="50">Red 50%</button>
+</div>
+<div class="stat"><span>Random gating</span><b id="sR">–</b></div>
+<div class="stat"><span>Model without network features</span><b id="sN" style="color:var(--b)">–</b></div>
+<div class="stat"><span>Model with network features</span><b id="sM" style="color:var(--riskt)">–</b></div>
+<p class="muted" style="font-size:14px;margin-top:12px" id="pop"></p>
+</div>
+<div>
+<div class="fig"><svg id="curve" role="img" aria-label="Share of SEVs captured versus share of diffs gated: random, model without network features, model with network features"></svg></div>
+<div class="legend"><span style="--c:var(--soft)">Random</span><span style="--c:var(--b)">Without network features</span><span style="--c:var(--risk)">With network features</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.notes h3{font-size:20px;margin-bottom:6px}.notes p{margin:0;color:var(--soft)}
+@media(max-width:1100px){.notes{grid-template-columns:1fr 1fr}}@media(max-width:600px){.notes{grid-template-columns:1fr}}
+</style>
+<section class="band notes" style="padding-top:0">
+<div><h3>Try this</h3><p>Colour by Katz, then by PageRank: the busy hub and the quiet root are different files. Click <span class="mono">util/time</span>, then <span class="mono">ui/home</span>.</p></div>
+<div><h3>Same size, different place</h3><p>Send <span class="mono">db/conn</span> to A and <span class="mono">ui/settings</span> to B with the same churn. Only the network tells them apart.</p></div>
+<div><h3>Who writes it</h3><p>Switch the author to Carla, the newcomer: author centrality drops and risk rises. Turn network features off and the model cannot see either effect.</p></div>
+<div><h3>How it works</h3><p>Katz on the undirected people-and-files graph, PageRank on the call graph, blast radius as transitive callers. Logistic model on 12 code features; numbers are illustrative.</p></div>
+</section>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+// ---------- toy service network ----------
+const FILES=[
+ ['ui/home',0,0],['ui/settings',2,0],['jobs/cleanup',4,0],
+ ['api/feed',0,1],['api/profile',2,1],['api/login',3.6,1],
+ ['feed/rank',0,2],['auth/session',2.4,2],['util/strings',4.4,2],
+ ['feed/store',0.6,3],['auth/token',2.6,3],
+ ['db/query',1.2,4],['util/time',3.4,4],['db/conn',1.2,5]];
+const CORE=new Set(['auth/session','auth/token','db/query','db/conn']);
+const SEV=new Set(['auth/session','db/query']);
+const CALLS0=[['ui/home','api/feed'],['ui/home','api/profile'],['ui/settings','api/profile'],['api/feed','auth/session'],['api/feed','feed/rank'],['api/profile','auth/session'],['api/profile','db/query'],['api/profile','util/strings'],['api/login','auth/session'],['api/login','auth/token'],['auth/session','auth/token'],['auth/session','db/query'],['auth/token','util/time'],['feed/rank','feed/store'],['feed/rank','util/strings'],['feed/store','db/query'],['db/query','db/conn'],['jobs/cleanup','db/query'],['jobs/cleanup','util/time']];
+const DEVS={Ana:{x:5.5,y:3.6,files:['auth/session','auth/token','db/query','db/conn','api/login','feed/store']},
+ Bruno:{x:5.5,y:1.6,files:['api/feed','feed/rank','api/profile','util/strings']},
+ Carla:{x:5.5,y:0.2,files:['ui/home','ui/settings']}};
+let CALLS=CALLS0.map(e=>[...e]);
+const names=FILES.map(f=>f[0]);
+function metrics(){
+ const n=names.length,idx=Object.fromEntries(names.map((f,i)=>[f,i]));
+ const callers=names.map(()=>[]),callees=names.map(()=>[]);
+ for(const [a,b] of CALLS){callees[idx[a]].push(idx[b]);callers[idx[b]].push(idx[a])}
+ const blast=names.map((_,i)=>{const seen=new Set(),st=[i];while(st.length){for(const c of callers[st.pop()])if(!seen.has(c)){seen.add(c);st.push(c)}}seen.delete(i);return seen});
+ // undirected graph of files + devs (calls + authorship)
+ const dn=Object.keys(DEVS),N=n+dn.length,adj=Array.from({length:N},()=>[]);
+ for(const [a,b] of CALLS){adj[idx[a]].push(idx[b]);adj[idx[b]].push(idx[a])}
+ dn.forEach((d,k)=>{for(const f of DEVS[d].files){adj[n+k].push(idx[f]);adj[idx[f]].push(n+k)}});
+ let x=new Array(N).fill(1);for(let it=0;it<100;it++)x=adj.map(nb=>.15*nb.reduce((s,j)=>s+x[j],0)+1);
+ const nk=Math.hypot(...x);x=x.map(v=>v/nk);
+ // PageRank on call graph: a caller passes its vote to its callees
+ let pr=new Array(n).fill(1/n);for(let it=0;it<100;it++){const nx=new Array(n).fill(.15/n);
+  for(let i=0;i<n;i++){if(callees[i].length)for(const j of callees[i])nx[j]+=.85*pr[i]/callees[i].length;else for(let j=0;j<n;j++)nx[j]+=.85*pr[i]/n}pr=nx}
+ return {idx,blast,deg:names.map((_,i)=>callers[i].length+callees[i].length+dn.filter(d=>DEVS[d].files.includes(names[i])).length),katz:x.slice(0,n),devK:Object.fromEntries(dn.map((d,k)=>[d,x[n+k]])),pr,callers}}
+let M=metrics(),mode='blast',sel='db/query',editing=false,pick=null;
+const devPct=()=>{const v=Object.entries(M.devK).sort((a,b)=>a[1]-b[1]);return Object.fromEntries(v.map(([d],i)=>[d,[10,55,90][i]]))};
+function drawGraph(){const s=$("netsvg"),W=s.clientWidth,H=s.clientHeight;if(!W)return;
+ const px=x=>40+(W-200)*x/6.2+60,py=y=>28+(H-70)*y/5,i0=M.idx[sel];
+ const val={blast:M.blast.map(b=>b.size),deg:M.deg,katz:M.katz,pr:M.pr}[mode],mx=Math.max(...val),mn=Math.min(...val);
+ const hot=M.blast[i0];let t='<defs><marker id="ar" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--soft)"/></marker><marker id="arh" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0L10 5L0 10z" fill="#E2621B"/></marker></defs>';
+ const bw=Math.min(128,W/7.2),bh=30,pos=f=>{const r=FILES[M.idx[f]];return [px(r[1]),py(r[2])]};
+ for(const [d,o] of Object.entries(DEVS))for(const f of o.files){const [a,b]=pos(f);t+=`<line x1="${px(o.x)}" y1="${py(o.y)}" x2="${a}" y2="${b}" stroke="#2F5FB3" stroke-opacity=".16" stroke-width="2"/>`}
+ for(const [a,b] of CALLS){const [x1,y1]=pos(a),[x2,y2]=pos(b),h=(hot.has(M.idx[a])||a===sel)&&(hot.has(M.idx[b])||b===sel);
+  const dx=x2-x1,dy=y2-y1,L=Math.hypot(dx,dy)||1,ox=dx/L,oy=dy/L,ex=Math.min(bw/2/Math.abs(ox||1e-9),bh/2/Math.abs(oy||1e-9));
+  t+=`<line x1="${x1+ox*ex}" y1="${y1+oy*ex}" x2="${x2-ox*(ex+3)}" y2="${y2-oy*(ex+3)}" stroke="${h?'#E2621B':'var(--soft)'}" stroke-opacity="${h?1:.55}" stroke-width="${h?3:1.6}" marker-end="url(#${h?'arh':'ar'})"/>`}
+ for(const [d,o] of Object.entries(DEVS)){const c=$('who').value===d;t+=`<g><circle cx="${px(o.x)}" cy="${py(o.y)}" r="17" fill="${c?'#2F5FB3':'var(--ink)'}"/><circle cx="${px(o.x)}" cy="${py(o.y)-5}" r="5" fill="var(--bg)"/><path d="M${px(o.x)-9} ${py(o.y)+11} C ${px(o.x)-9} ${py(o.y)+1}, ${px(o.x)+9} ${py(o.y)+1}, ${px(o.x)+9} ${py(o.y)+11}Z" fill="var(--bg)"/><text x="${px(o.x)+24}" y="${py(o.y)+5}" font-size="13" font-weight="600" fill="var(--ink)">${d}</text></g>`}
+ FILES.forEach(([f,x,y],i)=>{const v=(val[i]-mn)/((mx-mn)||1),fill=`color-mix(in srgb, #E2621B ${Math.round(8+v*80)}%, var(--node))`;
+  const isS=f===sel,inB=hot.has(i),stroke=isS?'var(--ink)':inB?'#E2621B':'var(--line)',sw=isS?3.5:inB?3:1.5,lab=v>.6?'#121A2B':'var(--ink)';
+  const num=mode==='blast'?M.blast[i].size:mode==='deg'?M.deg[i]:(mode==='katz'?M.katz[i]:M.pr[i]).toFixed(2);
+  t+=`<g class="n" tabindex="0" role="button" aria-label="${f}: ${mode} ${num}" data-f="${f}"><rect x="${px(x)-bw/2}" y="${py(y)-bh/2}" width="${bw}" height="${bh}" rx="8" fill="${pick===f?'#2F5FB3':fill}" stroke="${stroke}" stroke-width="${sw}"/><text x="${px(x)}" y="${py(y)+4.5}" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="${bw<110?10:12}" font-weight="700" fill="${pick===f?'#fff':lab}">${f}</text><text x="${px(x)+bw/2-4}" y="${py(y)-bh/2-4}" text-anchor="end" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--soft)">${num}</text></g>`});
+ s.innerHTML=t;explain();
+ for(const g of s.querySelectorAll('.n')){const go=()=>clickFile(g.dataset.f);g.onclick=go;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}}}
+ $('legend').textContent={blast:'Colour: how many files transitively call this file (its blast radius).',deg:'Colour: degree, the number of call and authorship links.',katz:'Colour: Katz centrality on the people-and-files graph; rewards links to important nodes.',pr:'Colour: PageRank on the call graph; finds the roots everything ends up calling.'}[mode]+' Orange outline: the blast radius of the selected file.'}
+const EXPL={
+ deg:{t:'Degree: how many direct links',
+  what:'Count the edges touching a file: files it calls, files that call it, and developers who changed it. Every neighbour counts the same, important or not.',
+  f:'degree(i) = number of neighbours of i',
+  read:'High degree = many direct connections. It is the simplest centrality and the cheapest to compute.',
+  risk:'Classic risk metrics are often degree in disguise: “number of files in a diff” and “number of past diffs to a file” count direct links in the co-change and authorship networks.',
+  limit:'Blind beyond one hop: a file called by one hub scores the same as one called by a leaf.'},
+ katz:{t:'Katz: links to important nodes count more',
+  what:'Every node starts with a baseline score β, then receives a fraction α of each neighbour’s score. A node is central if it is linked to nodes that are themselves central. Paths of every length count, each extra hop discounted by α.',
+  f:'x_i = α · Σ_j A_ij · x_j + β     (here α = 0.15, β = 1)',
+  read:'Computed on the undirected graph of people and files (calls plus authorship), so it rewards busy hubs that many people touch and that sit among other busy code.',
+  risk:'Spots code that needs particular attention and is a poor first task for a newcomer. Meta’s DiffModel uses Katz for author_centrality (central authors lower risk) and call_centrality.',
+  limit:'Ignores direction: being called and calling count alike.'},
+ pr:{t:'PageRank: where a random walk along calls ends up',
+  what:'Imagine a walker that follows function calls from caller to callee, and 15% of the time jumps to a random file. PageRank is the share of time it spends at each file. A caller splits its vote among all its callees.',
+  f:'x_i = (1 − d)/N + d · Σ_{j calls i} x_j / outdeg(j)     (d = 0.85)',
+  read:'Needs direction. It flows downhill to the roots that everything ends up calling, even if they have few direct links, and discounts nodes that link to everything.',
+  risk:'Finds infrastructure: quiet, rarely changed files with huge reach. A change there is rare but can break many things at once.',
+  limit:'Says little about busy code at the top of the stack, which has few callers.'},
+ blast:{t:'Blast radius: what can break if this breaks',
+  what:'Follow call edges backwards from a file and count every file that reaches it, directly or through others. Those are the files a fault here can surface in.',
+  f:'blast(i) = | { j : j calls i, directly or transitively } |',
+  read:'Not a classic centrality score but a reachability count. It grows toward the bottom of the stack, like PageRank.',
+  risk:'Same churn, different place: a 1-line change to a file with a large blast radius deserves more care. opendrs computes it from the import graph.',
+  limit:'Counts files, not how much traffic or which users sit behind them.'}};
+function explain(){const e=EXPL[mode],val={blast:M.blast.map(b=>b.size),deg:M.deg,katz:M.katz,pr:M.pr}[mode];
+ const top=names.map((f,i)=>[f,val[i]]).sort((a,b)=>b[1]-a[1]).slice(0,3),fmt=v=>mode==='katz'||mode==='pr'?v.toFixed(2):v;
+ const bot=names.map((f,i)=>[f,val[i]]).sort((a,b)=>a[1]-b[1])[0];
+ $('explain').innerHTML=`<div><p class="tag">WHAT IT MEASURES</p><h3>${e.t}</h3><p>${e.what}</p><p class="f">${e.f}</p><p>${e.read}</p></div>
+ <div><p class="tag">WHY IT MATTERS FOR RISK</p><p>${e.risk}</p><p class="muted">Limit: ${e.limit}</p><p class="tag" style="margin-top:12px">IN THIS NETWORK</p><ol>${top.map(([f,v])=>`<li><span class="mono">${f}</span> · ${fmt(v)}</li>`).join('')}</ol><p class="muted" style="margin-top:6px">Lowest: <span class="mono">${bot[0]}</span> · ${fmt(bot[1])}</p></div>`}
+function rank(arr,i){return 1+arr.filter(v=>v>arr[i]+1e-12).length}
+function side(){const i=M.idx[sel],n=names.length;$('sel').textContent=sel;
+ const callers=[...M.blast[i]].map(j=>names[j]);
+ $('kv').innerHTML=`<span>Blast radius</span><b>${callers.length} files</b><span>Degree</span><b>${M.deg[i]}</b><span>Katz rank</span><b>${rank(M.katz,i)} / ${n}</b><span>PageRank rank</span><b>${rank(M.pr,i)} / ${n}</b><span>Core service</span><b>${CORE.has(sel)?'yes':'no'}</b><span>Past SEV</span><b>${SEV.has(sel)?'yes':'no'}</b>`;
+ drawGraph()}
+function clickFile(f){if(editing){if(!pick){pick=f;drawGraph();return}
+  if(pick!==f){const k=CALLS.findIndex(([a,b])=>a===pick&&b===f);k>=0?CALLS.splice(k,1):CALLS.push([pick,f]);M=metrics()}pick=null;side();return}
+ sel=f;side()}
+$('who').innerHTML=Object.keys(DEVS).map(d=>`<option value="${d}">${d}${d==='Ana'?' (owns core code)':d==='Carla'?' (newcomer, UI only)':''}</option>`).join('');
+$('who').onchange=drawGraph;
+for(const b of document.querySelectorAll('.seg button'))b.onclick=()=>{mode=b.dataset.m;for(const o of document.querySelectorAll('.seg button'))o.setAttribute('aria-pressed',o===b);drawGraph()};
+$('edit').onclick=()=>{editing=!editing;pick=null;$('edit').setAttribute('aria-pressed',editing);$('edit').textContent=editing?'Done editing':'Edit calls';$('editHint').hidden=!editing;drawGraph()};
+$('reset').onclick=()=>{CALLS=CALLS0.map(e=>[...e]);M=metrics();pick=null;side()};
+new ResizeObserver(drawGraph).observe($("netsvg"));
+
+// ---------- risk model ----------
+const F=[
+ {id:'lines',lab:'Lines changed',min:0,max:12,step:.1,log:true,w:.30,tw:.30,f:v=>Math.log2(v+1),name:'churn'},
+ {id:'files',lab:'Files touched',min:1,max:40,step:1,w:.05,tw:.05,f:v=>v,name:'num_of_files'},
+ {id:'subs',lab:'Subsystems / teams',min:1,max:5,step:1,w:.35,tw:.35,f:v=>v-1,name:'num_subsystems'},
+ {id:'exp',lab:'Author’s prior diffs to these files',min:0,max:300,step:1,w:-.15,tw:-.15,f:v=>Math.log2(v+1),name:'author_experience'},
+ {id:'blast',lab:'Blast radius: files that depend on it',min:0,max:11,step:.1,log:true,w:.25,tw:.30,f:v=>Math.log2(v+1),name:'blast_radius',net:1},
+ {id:'acent',lab:'Author centrality (percentile)',min:0,max:100,step:1,w:-.014,tw:-.014,f:v=>v,name:'author_centrality',u:'%',net:1},
+ {id:'rev',lab:'Reviewers',min:1,max:5,step:1,w:.30,tw:0,f:v=>v-1,name:'num_reviewers'},
+ {id:'cov',lab:'Test coverage of touched code',min:0,max:100,step:1,w:-.012,tw:-.012,f:v=>v,name:'test_coverage',u:'%'}];
+const B=[{id:'sev',lab:'File had a past SEV',w:1.6,name:'had_sev'},{id:'core',lab:'Core service',w:1.0,name:'is_core'},
+ {id:'creates',lab:'Only creates new files',w:-1.3,name:'only_creates_files'},{id:'tests',lab:'Adds tests',w:-.35,name:'adds_tests'}];
+const B0=-6.2;
+const P={
+ 'Exercise A · typo in a log message':{lines:3,files:1,subs:1,exp:40,blast:0,acent:50,rev:2,cov:50,sev:0,core:0,creates:0,tests:0},
+ 'Exercise B · one line in auth token check':{lines:1,files:1,subs:1,exp:30,blast:300,acent:60,rev:1,cov:40,sev:1,core:1,creates:0,tests:0},
+ 'Exercise C · new endpoint':{lines:600,files:6,subs:1,exp:150,blast:0,acent:70,rev:2,cov:60,sev:0,core:0,creates:1,tests:1},
+ 'Exercise D · cache refactor':{lines:900,files:14,subs:3,exp:2,blast:120,acent:5,rev:1,cov:50,sev:0,core:0,creates:0,tests:0},
+ 'Typical small bug fix':{lines:25,files:2,subs:1,exp:60,blast:4,acent:50,rev:1,cov:70,sev:0,core:0,creates:0,tests:1}};
+const S={A:{...P['Exercise D · cache refactor']},B:{...P['Exercise B · one line in auth token check']}};
+const sig=x=>1/(1+Math.exp(-x));
+function contrib(d,net){const c=[];for(const f of F)if(net||!f.net)c.push([f.name,f.w*f.f(d[f.id])]);for(const b of B)c.push([b.name,d[b.id]?b.w:0]);return c}
+const mlogit=(d,n)=>B0+contrib(d,n).reduce((s,x)=>s+x[1],0);
+function tlogit(d){let s=B0;for(const f of F)s+=f.tw*f.f(d[f.id]);for(const b of B)s+=d[b.id]?b.w:0;return s}
+let seed=7;const rnd=()=>{seed=(seed*1664525+1013904223)%4294967296;return seed/4294967296};
+const nrm=()=>Math.sqrt(-2*Math.log(rnd()+1e-12))*Math.cos(2*Math.PI*rnd());
+const N=20000,pop=[];
+for(let i=0;i<N;i++){const lines=Math.min(5000,Math.max(1,Math.round(Math.exp(3.5+1.5*nrm()))));
+ const files=Math.min(40,1+Math.floor(Math.pow(lines,.45)*rnd()));
+ const d={lines,files,subs:1+(files>5&&rnd()<.4)+(files>15&&rnd()<.4),exp:Math.min(300,Math.max(0,Math.floor(Math.exp(3+1.5*nrm())))),
+  cov:Math.floor(rnd()*101),sev:+(rnd()<.12),core:+(rnd()<.2),creates:+(rnd()<.12),tests:+(rnd()<.4),rev:1};
+ d.blast=d.creates?0:Math.min(2000,Math.max(0,Math.round(Math.exp((d.core?3.2:1.2)+1.4*nrm())-1)));
+ d.acent=Math.max(0,Math.min(100,Math.round(12*Math.log2(d.exp+1)+15*nrm())));
+ const t=tlogit(d)+.8*nrm();d.rev=1+Math.max(0,Math.min(4,Math.round((t+5)*.6+.7*nrm())));
+ d.y=+(rnd()<sig(t));d.m=mlogit(d,true);d.n=mlogit(d,false);pop.push(d)}
+const nS=pop.reduce((s,d)=>s+d.y,0),sM=pop.map(d=>d.m).sort((a,b)=>a-b),sN=pop.map(d=>d.n).sort((a,b)=>a-b);
+const pct=(x,a)=>{let lo=0,hi=a.length;while(lo<hi){const m=(lo+hi)>>1;a[m]<x?lo=m+1:hi=m}return lo/a.length};
+function curve(k){const s=[...pop].sort((a,b)=>b[k]-a[k]),o=[0];let c=0;for(let i=0;i<N;i++){c+=s[i].y;if((i+1)%(N/100)===0)o.push(c/nS)}return o}
+const cvM=curve('m'),cvN=curve('n');
+$('pop').textContent=`Synthetic population: ${N.toLocaleString('en')} diffs, ${nS} SEV-causing (${(100*nS/N).toFixed(1)}%).`;
+const toV=(f,v)=>f.log?Math.log2(v+1):v,fromV=(f,v)=>f.log?Math.round(2**v-1):+v;
+function build(k){$('c'+k).innerHTML=`<h3><span>Diff <span class="k">${k}</span></span><select id="p${k}" aria-label="Preset for diff ${k}"><option value="">Load a preset…</option>${Object.keys(P).map(n=>`<option>${n}</option>`).join('')}</select></h3>
+ ${F.map(f=>`<div class="ctl ${f.net?'net':''}"><label for="${k}${f.id}">${f.lab}</label><output id="${k}${f.id}o"></output><input type="range" id="${k}${f.id}" min="${f.min}" max="${f.max}" step="${f.step}"></div>`).join('')}
+ <div class="flags">${B.map(b=>`<label><input type="checkbox" id="${k}${b.id}">${b.lab}</label>`).join('')}</div>
+ <div class="meter"><div class="score"><b id="${k}pct">–</b><span id="${k}p" class="muted"></span></div><div class="chips" id="${k}tier"></div><div class="why" id="${k}why"></div><div class="truth" id="${k}truth"></div></div>`;
+ $('p'+k).onchange=e=>{if(P[e.target.value]){S[k]={...P[e.target.value]};sync(k);draw()}e.target.value=''};
+ for(const f of F)$(k+f.id).oninput=e=>{S[k][f.id]=fromV(f,e.target.value);draw()};
+ for(const b of B)$(k+b.id).onchange=e=>{S[k][b.id]=+e.target.checked;draw()}}
+function sync(k){for(const f of F)$(k+f.id).value=toV(f,S[k][f.id]);for(const b of B)$(k+b.id).checked=!!S[k][b.id]}
+const fmtP=p=>p<.001?'<0.1%':(100*p).toFixed(p<.01?2:1)+'%';
+function draw(){const net=$('net').checked,res={};document.body.classList.toggle('teach',$('teach').checked);
+ for(const k of ['A','B']){const d=S[k];for(const f of F)$(k+f.id+'o').textContent=d[f.id]+(f.u||'');
+  const L=mlogit(d,net),q=pct(L,net?sM:sN),top=Math.max(.1,100*(1-q));res[k]={L,T:tlogit(d)};
+  $(k+'pct').textContent=top>=50?`Bottom ${Math.round(100*q)}%`:`Top ${top<1?top.toFixed(1):Math.round(top)}%`;
+  $(k+'p').textContent=`P(SEV) ≈ ${fmtP(sig(L))} · riskier than ${(100*q).toFixed(1)}% of diffs`;
+  $(k+'tier').innerHTML=[['Weekend · 5%',95],['Yellow · 10%',90],['Red · 50%',50]].map(([n,t])=>`<span class="chip ${100*q>=t?'on':''}">${n}: ${100*q>=t?'gated':'lands'}</span>`).join('');
+  const c=contrib(d,net).filter(x=>Math.abs(x[1])>.005).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1])).slice(0,7);
+  $(k+'why').innerHTML='<p class="muted" style="margin:0 0 2px;font-size:13px">Why: push on log-odds (right = riskier)</p>'+c.map(([n,v])=>{const w=Math.min(50,50*Math.abs(v)/3);
+   return `<div class="wr"><span class="mono">${n}</span><span class="bar"><i style="${v>0?`left:50%;width:${w}%;background:var(--risk)`:`right:50%;width:${w}%;background:var(--ok)`}"></i></span><span>${v>0?'+':'−'}${Math.abs(v).toFixed(2)}</span></div>`}).join('');
+  $(k+'truth').innerHTML=`Toy ground truth: P(SEV) ≈ <b>${fmtP(sig(res[k].T))}</b>${d.rev>1?' · reviewers add nothing to true risk':''}${!net&&(d.blast>20||d.acent<20)?' · includes network effects the model cannot see':''}`}
+ const dm=res.A.L-res.B.L,dt=res.A.T-res.B.T,w=dm>=0?'A':'B';
+ $('who2').textContent=Math.abs(dm)<.05?'Tie':'Diff '+w;$('who2').style.color=w==='A'?'var(--riskt)':'var(--b)';
+ $('by').textContent=Math.abs(dm)<.05?'':`${Math.exp(Math.abs(dm)).toFixed(1)}× the odds of causing a SEV`;
+ $('disagree').classList.toggle('show',Math.sign(dm)!==Math.sign(dt)&&Math.abs(dt)>.05);gate()}
+function gate(){const g=+$('g').value;$('gv').textContent=g+'%';$('sR').textContent=g+'%';$('sN').textContent=Math.round(100*cvN[g])+'%';$('sM').textContent=Math.round(100*cvM[g])+'%';plot()}
+const cs=$('curve');
+function plot(){const W=cs.clientWidth,H=cs.clientHeight;if(!W)return;const g=+$('g').value,m={l:52,r:16,t:16,b:44},iw=W-m.l-m.r,ih=H-m.t-m.b,net=$('net').checked;
+ const X=v=>m.l+iw*v/100,Y=v=>m.t+ih*(1-v),ln=(cv,col,wd)=>`<polyline fill="none" stroke="${col}" stroke-width="${wd}" stroke-linejoin="round" points="${cv.map((v,i)=>X(i)+','+Y(v)).join(' ')}"/>`;let t='';
+ for(const v of [0,.25,.5,.75,1])t+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${Y(v)+5}" text-anchor="end" font-size="13" fill="var(--soft)">${v*100}%</text>`;
+ for(const v of (W<520?[0,50,100]:[0,20,40,60,80,100]))t+=`<text x="${X(v)}" y="${H-m.b+22}" text-anchor="middle" font-size="13" fill="var(--soft)">${v}%</text>`;
+ t+=`<text x="${m.l+iw/2}" y="${H-6}" text-anchor="middle" font-size="13" fill="var(--soft)">diffs gated</text><rect x="${m.l}" y="${m.t}" width="${X(g)-m.l}" height="${ih}" fill="#E2621B" opacity=".08"/>`;
+ t+=`<line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(1)}" stroke="var(--soft)" stroke-width="2" stroke-dasharray="6 6"/>`+ln(cvN,'var(--b)',net?2:4)+ln(cvM,'#E2621B',net?4:2);
+ t+=`<line x1="${X(g)}" x2="${X(g)}" y1="${m.t}" y2="${m.t+ih}" stroke="var(--ink)" stroke-width="1.5"/>`;
+ for(const [cv,col] of [[cvN,'var(--b)'],[cvM,'#E2621B']])t+=`<circle cx="${X(g)}" cy="${Y(cv[g])}" r="6" fill="${col}" stroke="var(--card)" stroke-width="2"/>`;
+ cs.innerHTML=t+`<text x="${m.l+6}" y="${m.t+18}" font-size="13" fill="var(--soft)">SEVs captured</text>`}
+new ResizeObserver(plot).observe(cs);
+function send(k){const i=M.idx[sel],d=S[k];d.blast=M.blast[i].size;d.core=+CORE.has(sel);d.sev=+SEV.has(sel);d.acent=devPct()[$('who').value];
+ d.exp=DEVS[$('who').value].files.includes(sel)?80:2;sync(k);draw();$('c'+k).scrollIntoView({behavior:'smooth',block:'nearest'})}
+$('toA').onclick=()=>send('A');$('toB').onclick=()=>send('B');
+build('A');build('B');sync('A');sync('B');
+$('net').onchange=draw;$('teach').onchange=draw;$('g').oninput=gate;
+for(const b of document.querySelectorAll('.tier'))b.onclick=()=>{$('g').value=b.dataset.g;gate()};
+$('swap').onclick=()=>{[S.A,S.B]=[S.B,S.A];sync('A');sync('B');draw()};
+side();draw();
+}
+</script>
+</body>
+</html>
