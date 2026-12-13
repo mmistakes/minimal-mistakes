@@ -11,6 +11,7 @@ tag:
     - product-growth
 mathjax: true
 comment: true
+description: 넷플릭스 기술 블로그의 분석 엔지니어링 시리즈 두 번째 글을 번역한 글입니다. 넷플릭스 게임 사용자의 여정을 상태 기계로 모델링한 사례를 비즈니스와 기술 관점에서 소개합니다.
 ---
 
 이 글은 넷플릭스 (Netflix) 에서의 분석 엔지니어링 (Analytics Engineering) 관련 업무의 범위를 공유하기 위한 여러 편의 글 중 두 번째 글이며, 최근에 열렸던 분석 엔지니어링 컨퍼런스에서 발표된 내용이기도 합니다. 더 많은 내용이 궁금하신가요? [첫 번째 글](https://research.netflix.com/publication/part-1-a-survey-of-analytics-engineering-work-at-netflix) 도 확인해보세요. 이 글에서 저희는 몇 가지 흥미로운 비지니스 사례에서의 분석 업무에 대해 공유하고, 마지막 부분에서 기술적인 부분에 대해서도 다루려고 합니다.

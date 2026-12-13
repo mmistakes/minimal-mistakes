@@ -10,6 +10,7 @@ tag:
     - translation
 mathjax: true
 comment: true
+description: 프로그래밍 언어들의 이름이 어떻게 지어졌는지 소개하는 번역 글입니다. 캐시 무효화와 이름 짓기가 어렵다는 말로 시작해 Perl 등 각 언어 이름 뒤의 이야기를 정리했습니다.
 ---
 
 원문: [How programming languages got their names](https://dev.to/scottydocs/how-programming-languages-got-their-names-207e)

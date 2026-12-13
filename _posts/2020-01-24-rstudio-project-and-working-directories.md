@@ -10,6 +10,7 @@ tag:
     - r-studio
 mathjax: true
 comment: true
+description: RStudio의 프로젝트와 작업 디렉토리를 초보자 관점에서 소개하는 번역 글입니다. 여전히 setwd()를 사용하고 있다면 프로젝트로 폴더 구조를 정리하는 방법을 확인해볼 수 있습니다.
 ---
 
 원문: [RStudio Projects and Working Directories: A Beginner's Guide](https://martinctc.github.io/blog/rstudio-projects-and-working-directories-a-beginner%27s-guide/) by Martin Chan

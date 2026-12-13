@@ -10,6 +10,7 @@ tag:
     - freakonomics
 mathjax: true
 comment: true
+description: 미국에서 하루에 5,500만 개씩 잡히는 회의가 왜 비생산적인지와 이를 덜 끔찍하게 만드는 방법을 다룬 번역 글입니다. 숨막히는 사무실을 만드는 회의 문화를 바꾸는 제안들을 정리했습니다.
 ---
 
 * 원문: [How to Make Meetings Less Terrible](https://gen.medium.com/how-to-make-meetings-less-terrible-3d977542ab3c)

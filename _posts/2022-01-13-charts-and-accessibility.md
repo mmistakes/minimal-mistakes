@@ -10,6 +10,7 @@ tag:
     - accessibility
 mathjax: true
 comment: true
+description: 차트, 그래프, 지도 같은 시각적 요소의 접근성을 다룬 번역 글입니다. 데이터가 중요한 콘텐츠라면 이미지에 대한 설명글을 제공해야 한다는 등 웹 접근성 지침을 정리했습니다.
 ---
 
 원문: [Charts & Accessibility](https://accessibility.psu.edu/images/charts/)

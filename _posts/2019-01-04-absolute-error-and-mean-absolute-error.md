@@ -10,6 +10,7 @@ tag:
     - translation
 mathjax: true
 comment: true
+description: 절대 오차와 평균 절대 오차(MAE)를 알아보는 번역 글입니다. 측정값과 실제값의 차이인 절대 오차를 체중계 예시로 설명하고, 오차들의 평균인 MAE까지 정리합니다.
 ---
 
 절대 오차와 평균 절대 오차에 대해서 알아보자.

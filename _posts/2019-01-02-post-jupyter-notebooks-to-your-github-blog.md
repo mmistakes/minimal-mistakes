@@ -13,6 +13,7 @@ tag:
 mathjax: true
 comment: true
 source: https://blomadam.github.io/tutorials/2017/04/09/ipynb-to-Jekyll-Post-tools.html
+description: GitHub 블로그에 Jupyter notebook을 변환해 올리는 방법을 정리한 글입니다. ipynb를 바꾸는 직접 하는 방법과 변환부터 파일 이동, 블로그 게시까지 한 번에 처리하는 자동화 bash 작성법까지 다룹니다.
 ---
 
 여러분의 GitHub 블로그에 Jupyter notebook 을 바꿔서 올릴 수 있도록 도와줄 글입니다.

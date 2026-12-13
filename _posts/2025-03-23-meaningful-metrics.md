@@ -11,6 +11,7 @@ tag:
     - product-growth
 mathjax: true
 comment: true
+description: 듀오링고가 데이터로 제품팀의 집중 방향을 뾰족하게 만든 방법을 소개하는 번역 글입니다. 성장이 멈춘 DAU를 움직이기 위해 새로운 움직일 수 있는 지표를 찾은 과정을 정리합니다.
 ---
 
 원문: [Meaningful metrics: How data sharpened the focus of product teams](https://blog.duolingo.com/growth-model-duolingo/)

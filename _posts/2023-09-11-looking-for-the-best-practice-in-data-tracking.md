@@ -12,6 +12,7 @@ tag:
     - product-analytics
 mathjax: true
 comment: true
+description: 데이터 트래킹을 기깔나게 잘 하는 방법을 찾아 정리한 글입니다. 트래킹 플랜이 무엇이고 왜 필요한지, 실무에서 어려웠던 부분과 아직 답을 못 찾은 지점까지 솔직하게 적었습니다.
 ---
 
 을 찾습니다.
