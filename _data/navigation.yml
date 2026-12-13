@@ -8,5 +8,7 @@ main:
     url: /categories/
   - title: "Tags"
     url: /tags/
+  - title: "Notes"
+    url: /notes/
   # - title: "Sitemap"
   #   url: /sitemap/

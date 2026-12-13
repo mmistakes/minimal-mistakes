@@ -227,6 +227,13 @@ paginate_path: /page:num/
 timezone: Asia/Seoul # https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
 
 
+# Collections
+collections:
+  notes:
+    output: true
+    permalink: /notes/:path/
+
+
 # Plugins (previously gems:)
 plugins:
   - jekyll-paginate
@@ -296,3 +303,14 @@ defaults:
       comments: true # true
       share: true
       related: true
+  # _notes
+  - scope:
+      path: ""
+      type: notes
+    values:
+      layout: single
+      author_profile: false
+      share: true
+      comments: false
+      read_time: false
+      search: true # include in lunr search index
