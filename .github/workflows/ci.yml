@@ -1,0 +1,40 @@
+name: CI (Jekyll build + link check)
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build-and-link-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '3.3'
+          bundler-cache: true
+
+      - name: Jekyll build (production)
+        env:
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build
+
+      - name: Check internal links and images
+        env:
+          LANG: C.UTF-8
+        run: |
+          gem install html-proofer --version '~> 5.0'
+          # --disable-external: check internal links/images only (also covers the
+          #   site's own absolute https://chukycheese.github.io/... URLs)
+          # --no-enforce-https: skip scheme lint on external assets (Disqus
+          #   script, legacy http links) — out of scope
+          # --ignore-urls: known issues on current master, see PR description
+          htmlproofer ./_site --disable-external --no-enforce-https \
+            --ignore-urls "/tags/#notes,//chukycheese.disqus.com/count.js"
