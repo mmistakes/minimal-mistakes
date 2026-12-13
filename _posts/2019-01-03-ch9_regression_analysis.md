@@ -12,6 +12,7 @@ tag:
     - statistics
 mathjax: true
 comment: true
+description: 회귀분석의 개념과 용어, 방법을 정리한 통계학도감 9장입니다. 회귀선과 최소제곱법(OLS), SST를 SSR과 SSE로 나누는 분해까지 예제 코드와 함께 살펴봅니다.
 ---
 
 회귀분석이란 무엇이며, 회귀분석 과정에서 사용하는 용어와 다양한 방법에 대해 알아보자.

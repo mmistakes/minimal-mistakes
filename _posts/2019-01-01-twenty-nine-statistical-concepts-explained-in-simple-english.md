@@ -11,6 +11,7 @@ tag:
     - translation
 mathjax: true
 comment: true
+description: 쉽게 풀어 쓴 29가지 통계 개념 번역 연재물의 목차 글입니다. 회귀분석, 군집화, 신경망, 딥러닝, 의사결정나무 등 다룰 주제와 시리즈의 각 글 링크를 소개합니다.
 ---
 
 이 자료는 데이터 과학과 관련된 특정 주제에 대한 연재물이며, 다룰 주제는 다음과 같다. 회귀분석, 군집화, 신경망, 딥러닝, 의사결정나무, 앙상블, 상관관계, 파이썬, R, 텐서플로우, SVM, 데이터 축소, 피쳐 선택, 실험 계획법, 교차검증, 모델 피팅 등. 이 글을 계속 받아보려면 [DSC](https://www.datasciencecentral.com/profiles/blogs/check-out-our-dsc-newsletter) 에 가입하길 바란다.

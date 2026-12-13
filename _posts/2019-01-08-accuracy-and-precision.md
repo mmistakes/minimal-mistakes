@@ -11,6 +11,7 @@ tag:
     - statistics
 mathjax: true
 comment: true
+description: 정확도(Accuracy)와 정밀도(Precision)의 차이를 알아보는 번역 글입니다. 어떤 표식으로부터 얼마나 떨어져 있는지는 정확도로, 얼마나 잘 측정하는지는 정밀도로 표현한다는 점을 설명합니다.
 ---
 
 통계 용어 중 정확도(Accuracy)와 정밀도(Precision) 에 대해서 알아보자.

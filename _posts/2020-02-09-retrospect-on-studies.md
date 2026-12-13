@@ -11,6 +11,7 @@ tag:
     - recommendation-system
 mathjax: true
 comment: true
+description: 추천 시스템 개선을 위해 팀에서 두 달간 진행한 스터디에 대한 회고입니다. Google Machine Learning Crash Course와 Recommendation Systems 과정의 좋았던 점과 아쉬웠던 점을 정리했습니다.
 ---
 
 회사 서비스의 추천 시스템을 개선하기 위해 팀 내에서 (아직까진 두 명이긴 하지만) 지난 두 달 동안 스터디를 진행했습니다. 얼마 전 두 번째 스터디가 끝났고 이에 대한 회고를 해보려고 합니다.

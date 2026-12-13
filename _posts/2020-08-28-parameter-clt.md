@@ -9,6 +9,7 @@ tag:
     - statistics
 mathjax: true
 comment: true
+description: 모수, 큰 수의 법칙, 중심극한정리를 정리한 글입니다. 모수는 모집단의 수가 아니라는 점과 큰 수의 법칙은 분포와 관계가 없다는 점 같은 흔한 오해를 TL;DR로 짚어봅니다.
 ---
 
 모수, 큰 수의 법칙, 그리고 중심극한정리에 대하여

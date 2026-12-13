@@ -11,6 +11,7 @@ tag:
     - product-growth
 mathjax: true
 comment: true
+description: 듀오링고의 그로스 모델에 대한 흔한 오해를 짚은 번역 글입니다. 여러분은 듀오링고가 아닙니다라는 문제 제기에서 시작해 그렇다면 중요한 것이 무엇인지 살펴봅니다.
 ---
 
 ![growth-model](https://miro.medium.com/v2/resize:fit:720/format:webp/0*5iQEZM8_5cnaphUO.png)

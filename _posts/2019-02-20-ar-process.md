@@ -12,6 +12,7 @@ tag:
     - auto-regressive
 mathjax: true
 comment: true
+description: 과거의 움직임에 기반해 미래를 예측하는 자기회귀(AR) 모형을 알아보는 번역 글입니다. 시계열 값들 사이의 상관관계를 이용한 예측과 자기회귀라는 이름의 유래까지 정리했습니다.
 ---
 
 ## 자기회귀 모형이란 무엇인가?

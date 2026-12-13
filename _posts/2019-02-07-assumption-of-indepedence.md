@@ -11,6 +11,7 @@ tag:
     - independence
 mathjax: true
 comment: true
+description: 여러 통계 검정과 모형에 기반이 되는 독립성 가정을 알아보는 번역 글입니다. 독립성 가정이 무엇이고 왜 중요한지를 정리했습니다.
 ---
 
 여러 통계 검정과 모형에서 사용되는 독립성 가정에 대해 알아보자.

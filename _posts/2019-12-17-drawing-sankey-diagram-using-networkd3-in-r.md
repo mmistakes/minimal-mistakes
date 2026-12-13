@@ -11,6 +11,7 @@ tag:
     - sankey-diagram
 mathjax: true
 comment: true
+description: R에서 networkD3를 이용해 샌키 다이어그램을 그리는 방법을 정리한 글입니다. 흐름의 양을 화살표 너비로 표현하는 샌키 다이어그램으로 사용자의 행방을 추적해봅니다.
 ---
 
 [생키 다이어그램 (Sankey Diagram)](https://en.wikipedia.org/wiki/Sankey_diagram) 은 흐름(Flow) 다이어그램의 한 종류로써 그 화살표의 너비로 흐름의 양을 비율적으로 보여준다.

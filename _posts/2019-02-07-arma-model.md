@@ -12,6 +12,7 @@ tag:
     - arma
 mathjax: true
 comment: true
+description: 시계열 모형 중 하나인 ARMA(자기회귀이동평균) 모형을 알아보는 번역 글입니다. 두 가지 다항식으로 약한 정상성을 가진 확률적 시계열을 표현하는 방식을 정리했습니다.
 ---
 
 시계열 모형 중 ARMA 모형에대해 알아보자.

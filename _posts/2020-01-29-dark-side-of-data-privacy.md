@@ -11,6 +11,7 @@ tag:
     - data-ethics
 mathjax: true
 comment: true
+description: AI와 머신러닝의 가치가 높이 평가되는 만큼 개인정보는 어떤지 되묻는 번역 글입니다. 구글 글래스부터 이어지는 일상 속 데이터 수집의 어두운 면을 짚어봅니다.
 ---
 
 원문: [Dark Side of Data: Privacy](https://towardsdatascience.com/dark-side-of-data-privacy-ba2850de512) by Emre Rencberoglu

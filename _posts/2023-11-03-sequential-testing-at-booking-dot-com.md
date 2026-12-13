@@ -13,6 +13,7 @@ tag:
     - booking-dot-com
 mathjax: true
 comment: true
+description: Booking.com에서의 축차 검정(Sequential Testing)을 소개하는 번역 글입니다. 적응 슬롯머신(Adaptive Bandits), 항상 유효한 유의확률, 집단 축차 설계 등의 접근과 위양성률과 검정력 비교를 다룹니다.
 ---
 
 원문: [Sequential Testing at Booking.com](https://booking.ai/sequential-testing-at-booking-com-650954a569c7)

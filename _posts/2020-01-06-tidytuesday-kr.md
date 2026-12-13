@@ -10,6 +10,7 @@ tag:
     - tidytuesday
 mathjax: true
 comment: true
+description: R 생태계를 겨냥한 주단위 데이터 프로젝트인 Tidy Tuesday를 소개하는 번역 글입니다. R4DS 온라인 학습 커뮤니티와 tidyverse에서 태어난 이 프로젝트의 진행 방식을 정리했습니다.
 ---
 
 원문: [TidyTuesday GitHub Repository](https://github.com/rfordatascience/tidytuesday)

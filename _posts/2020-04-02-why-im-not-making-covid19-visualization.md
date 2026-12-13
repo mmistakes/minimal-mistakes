@@ -10,6 +10,7 @@ tag:
     - translation
 mathjax: true
 comment: true
+description: COVID-19 데이터 시각화를 만들지 않기로 한 이유와 하지 않는 편이 좋은 이유를 다룬 번역 글입니다. 전례 없는 속도로 퍼지는 팬데믹 상황에서 데이터를 다루는 태도를 생각해봅니다.
 ---
 
 그리고 여러분들도 (아마도) 하지 않아야 하는 이유

@@ -13,6 +13,7 @@ tags:
     - jekyll
 mathjax: true
 comment: true
+description: GitHub Pages Jekyll 블로그에 MathJax를 추가하는 절차를 정리한 글입니다. mathjax.html 파일을 만들어 포함시키는 방법과 직접 따라 하면서 고치거나 추가한 내용을 함께 적었습니다.
 ---
 
 이 글은 MathJax 를 GitHub Pages Jekyll blog 에 추가하는 방법을 다룬다. *이탤릭체로 된 부분은 본문에는 없고 제가 따라하면서 고치거나 추가한 부분이니 참고하세요.*

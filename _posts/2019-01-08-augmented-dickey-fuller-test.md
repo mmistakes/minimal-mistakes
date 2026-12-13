@@ -12,6 +12,7 @@ tag:
     - adf-test
 mathjax: true
 comment: true
+description: 단위근 검정 방법 중 하나인 ADF(Augmented Dickey Fuller) 검정을 알아보는 번역 글입니다. 정상성을 확인하는 검정의 개념과 단위근이 시계열 자료에 미치는 영향을 정리했습니다.
 ---
 
 단위근 검정 방법 중 하나인 Augmented Dickey Fuller 검정에 대해 알아보자.

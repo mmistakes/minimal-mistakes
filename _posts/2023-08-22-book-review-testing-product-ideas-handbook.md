@@ -11,6 +11,7 @@ tag:
     - product-management
 mathjax: true
 comment: true
+description: Testing Product Ideas Handbook을 소개하는 리뷰 번역 글입니다. A/B 실험만으로 부족한 아이디어 검증을 위해 AFTER 프레임워크의 각 단계를 정리합니다.
 ---
 
 ## 소개
