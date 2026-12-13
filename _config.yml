@@ -99,6 +99,12 @@ analytics:
     measurement_id          : "G-YJ6YT5ZC2F"
     anonymize_ip         : true # true, false (default)
 
+# Umami (self-hosted at https://umami-gray-mu.vercel.app)
+# Set website_id to the ID shown in the Umami dashboard to enable tracking.
+umami:
+  script_url             : "https://umami-gray-mu.vercel.app/script.js"
+  website_id             : "3ac99544-3b89-4807-9fea-e3dd9a985632"
+
 
 # Site Author
 author:

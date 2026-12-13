@@ -1,6 +1,10 @@
 <!-- start custom head snippets -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8655245101401155"
      crossorigin="anonymous"></script>
+{% if jekyll.environment == 'production' and site.umami.website_id %}
+<!-- Umami analytics -->
+<script defer src="{{ site.umami.script_url }}" data-website-id="{{ site.umami.website_id }}"></script>
+{% endif %}
 <!-- insert favicons. use https://realfavicongenerator.net/ -->
 
 <!-- end custom head snippets -->
