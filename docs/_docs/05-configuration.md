@@ -440,6 +440,8 @@ You'll need to ensure you've added the following to `_config.yml`:
 repository: # GitHub username/repo-name e.g. "mmistakes/minimal-mistakes"
 ```
 
+To host the discussions in a different repo, for example to keep your site repo private, set `comments.giscus.repo` to that repo instead.
+
 **Note:** Make sure the repo is public, otherwise your readers will not be able to view the issues/comments. The [discussions feature](https://docs.github.com/en/discussions) also needs to be active on your repo.
 {: .notice--warning}
 
@@ -449,6 +451,7 @@ To enable giscus on the front end set `comments.provider` and the other addition
 comments:
   provider: "giscus"
   giscus:
+    repo                 : # GitHub username/repo-name hosting the discussions, if not `repository` (default)
     repo_id              : # Shown during giscus setup at https://giscus.app
     category_name        : # Full text name of the category
     category_id          : # Shown during giscus setup at https://giscus.app
