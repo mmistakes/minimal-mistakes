@@ -1,24 +1,28 @@
 ---
 title: Publications
-layout: archive
 permalink: /publications/
-author_profile: true
 ---
 
-<p> For a complete list of publications, check my <a href="http://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en">Google Scholar profile</a>. Author of 230 highly influential citations, according to <a href="https://www.semanticscholar.org/author/Rui-Abreu/3175505">SemanticScholar</a>.</p>
+<div class="stats">
+<span><b>13,895</b>citations</span>
+<span><b>48</b>h-index</span>
+<span><b>148</b>i10-index</span>
+</div>
 
-* Total number of publications: 118
+Numbers from [Google Scholar](https://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en), December 2026. The full list lives there. A selection:
 
-The following metrics were obtained from Google Scholar on November 5, 2017.
-* Citations: 2681
-* h-index: 24
-* i10-index 45
+<ul class="entries">
+<li><span class="when">2022</span><span class="what"><span class="t">When software engineering meets quantum computing</span><span class="m">S. Ali, T. Yue, R. Abreu — Communications of the ACM</span></span></li>
+<li><span class="when">2020</span><span class="what"><span class="t">Empirical review of automated analysis tools on 47,587 Ethereum smart contracts</span><span class="m">T. Durieux, J.F. Ferreira, R. Abreu, P. Cruz — ICSE</span></span></li>
+<li><span class="when">2020</span><span class="what"><span class="t">SmartBugs: a framework to analyze Solidity smart contracts</span><span class="m">J.F. Ferreira, P. Cruz, T. Durieux, R. Abreu — ASE</span></span></li>
+<li><span class="when">2017</span><span class="what"><a class="t" href="/icse2017-fl/">Evaluating and improving fault localization</a><span class="m">S. Pearson, J. Campos, R. Just, G. Fraser, R. Abreu, M.D. Ernst, D. Pang, B. Keller — ICSE</span></span></li>
+<li><span class="when">2016</span><span class="what"><span class="t">A survey on software fault localization</span><span class="m">W.E. Wong, R. Gao, Y. Li, R. Abreu, F. Wotawa — IEEE Transactions on Software Engineering</span></span></li>
+<li><span class="when">2009</span><span class="what"><span class="t">A practical evaluation of spectrum-based fault localization</span><span class="m">R. Abreu, P. Zoeteweij, R. Golsteijn, A.J.C. van Gemund — Journal of Systems and Software</span></span></li>
+<li><span class="when">2009</span><span class="what"><span class="t">Spectrum-based multiple fault localization</span><span class="m">R. Abreu, P. Zoeteweij, A.J.C. van Gemund — ASE</span></span></li>
+<li><span class="when">2007</span><span class="what"><span class="t">On the accuracy of spectrum-based fault localization</span><span class="m">R. Abreu, P. Zoeteweij, A.J.C. van Gemund — TAIC PART</span></span></li>
+<li><span class="when">2006</span><span class="what"><span class="t">An evaluation of similarity coefficients for software fault localization</span><span class="m">R. Abreu, P. Zoeteweij, A.J.C. van Gemund — PRDC</span></span></li>
+</ul>
 
-### My Profile in Scientific databases (you will be leaving my webpage):
-* [Google Scholar](http://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en)
-* [ORCID](http://orcid.org/0000-0003-3734-3157)
-* [SCOPUS](http://www.scopus.com/authid/detail.uri?authorId=16479696600)
-* [ResearcherID](http://www.researcherid.com/rid/A-8119-2015)
-* [DBLP](http://www.informatik.uni-trier.de/~ley/db/indices/a-tree/a/Abreu:Rui.html)
-* [Authenticus](https://www.authenticus.pt/R-000-KWV)
-* [SemanticScholar](https://www.semanticscholar.org/author/Rui-Abreu/3175505)
+## Profiles
+
+[Google Scholar](https://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en) · [DBLP](https://dblp.org/pers/hd/a/Abreu:Rui) · [ORCID](https://orcid.org/0000-0003-3734-3157) · [Semantic Scholar](https://www.semanticscholar.org/author/32278647) · [Scopus](https://www.scopus.com/authid/detail.uri?authorId=16479696600) · [ACM DL](https://dl.acm.org/profile/81321488948) · [Authenticus](https://www.authenticus.pt/R-000-KWV)

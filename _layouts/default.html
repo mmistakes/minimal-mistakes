@@ -1,34 +1,48 @@
----
----
-
 <!doctype html>
-<!--
-  Minimal Mistakes Jekyll Theme 4.6.0 by Michael Rose
-  Copyright 2017 Michael Rose - mademistakes.com | @mmistakes
-  Free for personal and commercial use under the MIT license
-  https://github.com/mmistakes/minimal-mistakes/blob/master/LICENSE.txt
--->
-<html lang="{{ site.locale | slice: 0,2 | default: "en" }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if page.home %}{{ site.title }}{% else %}{{ page.title }} · {{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.description | default: site.description }}">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <meta property="og:title" content="{{ page.title | default: site.title }}">
+  <meta property="og:description" content="{{ page.description | default: site.description }}">
+  <meta property="og:image" content="{{ '/assets/images/portrait-sketch.jpg' | absolute_url }}">
+  <link rel="icon" href="{{ '/assets/images/portrait-sketch.jpg' | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@700;800&family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+  {% feed_meta %}
+</head>
+<body>
+  <div class="split">
+    <div class="art" aria-hidden="true"><div class="minimap" id="minimap"></div></div>
 
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}">
-
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
-
-    {{ content }}
-
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-
-  </body>
+    <main class="panel{% if page.home %} panel--home{% endif %}">
+      {% if page.home %}
+        <img class="avatar" src="{{ '/assets/images/portrait-sketch.jpg' | relative_url }}" alt="Sketch portrait of {{ site.author.name }}" width="120" height="120">
+        <h1 class="name">{{ site.author.name }}</h1>
+        <div class="bio">{{ content }}</div>
+        <nav class="bignav" aria-label="Main">
+          {% for item in site.nav %}<a href="{{ item.url | relative_url }}">{{ item.title }}</a>{% endfor %}
+        </nav>
+        <p class="links">
+          {% for l in site.links %}<a href="{{ l.url }}">{{ l.title }}</a>{% endfor %}
+        </p>
+        <p class="foot">{{ site.author.location }} · <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      {% else %}
+        <a class="back" href="{{ '/' | relative_url }}">← {{ site.author.name }}</a>
+        <nav class="subnav" aria-label="Main">
+          {% for item in site.nav %}<a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% endif %}>{{ item.title }}</a>{% endfor %}
+        </nav>
+        <h1 class="title">{{ page.title }}</h1>
+        <div class="prose">{{ content }}</div>
+        <p class="foot">© {{ site.time | date: '%Y' }} {{ site.author.name }} · <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></p>
+      {% endif %}
+    </main>
+  </div>
+  <script src="{{ '/assets/js/minimap.js' | relative_url }}" defer></script>
+</body>
 </html>

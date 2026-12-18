@@ -1,24 +1,18 @@
 ---
 title: Students
-layout: single
 permalink: /students/
-author_profile: true
 ---
 
-Rui has supervised/is supervising the following PhD students:
+PhD students I have supervised or am supervising:
 
-* [Nuno Sabino](https://www.cmuportugal.org/students/nuno-sabino/) (IST/CMU, co-supervised by Pedro Adao, Limin Jia, Lujo Bauer) Security of Web Applications using Fuzzing and Symbolic Execution (2020 ⇒ 2024, on going)
+<ul class="entries">
+<li><span class="when">2020–</span><span class="what"><a class="t" href="https://www.cmuportugal.org/students/nuno-sabino/">Nuno Sabino</a><span class="m">Security of web applications using fuzzing and symbolic execution. IST/CMU, with Pedro Adão, Limin Jia, Lujo Bauer.</span></span></li>
+<li><span class="when">2019–</span><span class="what"><span class="t">Francisco Ribeiro</span><span class="m">Explaining software faults in source code. UMinho, with João Saraiva.</span></span></li>
+<li><span class="when">2018–</span><span class="what"><a class="t" href="https://sofiaoreis.github.io/">Sofia Reis</a><span class="m">Understanding and improving security-oriented static analysis. IST.</span></span></li>
+<li><span class="when">2013–19</span><span class="what"><a class="t" href="https://luiscruz.github.io/">Luis Cruz</a><span class="m">Combining living analytics and educational data mining to model student performance. FEUP.</span></span></li>
+<li><span class="when">2012–18</span><span class="what"><span class="t">Alexandre Perez</span><span class="m">Spectrum-based diagnosis: measurements, improvements and applications. FEUP/PARC.</span></span></li>
+<li><span class="when">2012–17</span><span class="what"><a class="t" href="https://jose.github.io/">José Campos</a><span class="m">(Re)testing evolving software. University of Sheffield, with Gordon Fraser.</span></span></li>
+<li><span class="when">2011–16</span><span class="what"><span class="t">Nuno Cardoso</span><span class="m">Spectrum-based diagnosis for run-time systems. FEUP, with David Garlan.</span></span></li>
+</ul>
 
-* Francisco Ribeiro (UMinho, co-supervised with João Saraiva) Explaining Software Faults in Source Code. (2019 — 2022, on going)
-
-* [Sofia Reis](https://sofiaoreis.github.io/) (IST) Understanding and Improving Security-oriented Static Analysis Techniques (2018 ⇒ 2022, on going)
-
-* [Luis Cruz](https://luiscruz.github.io/) (FEUP) Combining Living Analytics and Educational Data Mining to Model Student Performance (2013 ⇒ 2019)
-
-* Alexandre Perez (FEUP/PARC) Spectrum-based Diagnosis: Measurements, Improvements and Applications (2012 ⇒ 2018)
-
-* [Jose Campos](https://jose.github.io/) (U.Sheffield, co-supervised with Gordon Fraser) (re)Testing Evolving Software (2012 ⇒ 2017)
-
-* Nuno Cardoso (FEUP, co-supervised with David Garlan) Spectrum-based Diagnosis for Run-time Systems (September 2011 ⇒ April 2016)
-
-<p>I collaborated closely with Alberto Gonzalez Sanchez (TUDelft; I was part of his PhD thesis committee as his informal adviser) and Lucio Sanchez Passos (PhD student at FEUP). I am actively collaborating with Paulo Casanova (Dual PhD student in the context of the <a href="http://www.cmuportugal.org/">CMU Portugal program</a> -- Carnegie Mellon University and University of Coimbra).</p>
+I also worked closely with Alberto González Sanchez (TU Delft; informal adviser and thesis committee), Lúcio Sanchez Passos (FEUP) and Paulo Casanova ([CMU Portugal](http://www.cmuportugal.org/) dual PhD, CMU and University of Coimbra).

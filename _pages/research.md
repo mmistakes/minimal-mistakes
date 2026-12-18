@@ -1,134 +1,32 @@
 ---
 title: Research
-layout: single
 permalink: /research/
-author_profile: true
 ---
 
-Below there is information regarding my research activities, namely publications and projects. 
+I work on making software dependable: locating faults automatically, finding and fixing security vulnerabilities, and bringing AI and software engineering closer together. Lately also quantum software.
 
+<ul class="entries">
+<li><span class="when">SWE</span><span class="what"><span class="t">Fault localization &amp; debugging</span><span class="m">Spectrum-based diagnosis: using test executions to rank the code most likely to be faulty. GZoltar, Zoltar.</span></span></li>
+<li><span class="when">CyberSec</span><span class="what"><span class="t">Software security</span><span class="m">Static analysis, fuzzing and ML for vulnerability detection and repair; smart-contract analysis with SmartBugs.</span></span></li>
+<li><span class="when">SE4AI · AI4SE</span><span class="what"><span class="t">AI and software engineering</span><span class="m">Using AI to build better software, and engineering the software AI runs on.</span></span></li>
+<li><span class="when">Quantum</span><span class="what"><span class="t">Quantum software engineering</span><span class="m">Software engineering for quantum computing.</span></span></li>
+<li><span class="when">Green</span><span class="what"><span class="t">Green software</span><span class="m">Refactorings and measurement for energy-efficient programs.</span></span></li>
+</ul>
 
-# Publications
+## Projects
 
-<p font-size="11px"> For a complete list of publications, check my <a href="http://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en">Google Scholar profile</a>. Author of 230 highly influential citations, according to <a href="https://www.semanticscholar.org/author/Rui-Abreu/3175505">SemanticScholar</a>.</p>
-
-* Total number of publications: 151
-
-The following metrics were obtained from Google Scholar on February 5, 2020.
-* Citations: 5707
-* h-index: 35
-* i10-index 76
-
-##### My Profile in Scientific databases:
-* [Google Scholar](http://scholar.google.com/citations?user=x25BFgEAAAAJ&hl=en)
-* [ORCID](http://orcid.org/0000-0003-3734-3157)
-* [SCOPUS](http://www.scopus.com/authid/detail.uri?authorId=16479696600)
-* [ResearcherID](http://www.researcherid.com/rid/A-8119-2015)
-* [DBLP](http://www.informatik.uni-trier.de/~ley/db/indices/a-tree/a/Abreu:Rui.html)
-* [Authenticus](https://www.authenticus.pt/R-000-KWV)
-* [SemanticScholar](https://www.semanticscholar.org/author/Rui-Abreu/3175505)
-
-
-# Projects
-
-### SecurityAware - Fine-grained approach to detect and patch vulnerabilities
-* Position: Project Leader
-* Line of Attention: Security Vulnerabilities / Machine Learning
-* Partners: INESC-ID and CMU
-* Dates: Movember 2020 - October 2021
-* Funding: CMU Portugal, Portuguese Foundation for Science and Technology (FCT, CMU/TIC/0064/2019)
-
-### [FaultLocker - FaultLocker] - FAULT LOCalization and repair toolKit for dEpendable softwaRe
-* Position: Project Leader
-* Line of Attention: Techniques for automatic fault localization and repair of software systems
-* Partners: INESC-ID and Faculty of Sciences of University of Lisbon
-* Dates: September 2018 - August 2021
-* Funding: Portuguese Foundation for Science and Technology (FCT, PTDC/CCI-COM/29300/2017)
-
-### [GreenSoftwareLab](http://greenlab.di.uminho.pt/) - Towards an Engineering Discipline for Green Software
-
-* Position: Task Leader
-* Line of Attention: Programming Refactorings for Better Energy Performance
-* Partners: University of Minho, INESC TEC, University of Beira Interior, New University of Lisbon
-* Dates: April 2016 - March 2029
-* Funding: Portuguese Foundation for Science and Technology (FCT, PTD- C/EEIESS/5341/2014)
-
-### [ANTAREX](http://antarex.fe.up.pt) - AutoTuning and Adaptivity approach for Energy efficient eXascale HPC systems
-* Position: Task Leader
-* Line of Attention: Programming Models and Languages for Self-adaptivity
-* Partners: Politecnico di Milano, University of Porto, INRIA Rennes, CINECA, IT4Innovation, Sygic, ETH Zurich, Dompe ́
-* Dates: September 2015 - August 2019
-* Funding: Horizon 2020 - Research and Innovation Framework Programme, European Commission
-
-
-### ADAPT - A Diagnostics Approach for Persistent Threat Detection
-* Position: Task Leader
-* Line of Attention: Detection and Diagnosis of Advanced Persistent Threats
-* Partners: Galois, Inc.; PARC, Inc.; University of Edinburgh; Oregon State University
-* Dates: July 2015 - June 2018
-* Funding: Defense Advanced Research Projects Agency (DARPA)
-
-### AIMS2 - Accelerated Improvement Method Strongstep 2
-
-* Position: Project Member
-* Line of Attention: Aigle Software Development Methodologies
-* Partners: University of Porto; Strongstep; Match Profiler
-* Dates: December 2015 - May 2017
-* Funding: Portugal 2020 – Portuguese Innovation Agency, S.A.
-
-### [AIMS](http://sigarra.up.pt/feup/pt/projectos_geral.mostra_projecto?P_ID= 64381) - Accelerated Improvement Method Support
-
-* Position: Project member (work package leader)
-* Line of Attention: Platform Service
-* Partners: University of Porto, Strongstep, Multicert
-* Dates: November 2011 - October 2013
-* Funding: Portuguese Innovation Agency, S.A.
-
-### [AutoSeer](http://www.fe.up.pt/AutoSeer) - Automatic generation of Test Oracles for Software Error Detection
-
-* Position: Project Leader
-* Line of Attention: Devising methods and techniques for automatic error detection
-* Partners: University of Porto, University of Minho, Critical Software
-* Dates: April 2012 - March 2015
-* Funding: Portuguese Foundation for Science and Technology (FCT, PTDC/EIA-CCO/116796/2010)
-
-
-### [PBGT](http://paginas.fe.up.pt/~apaiva/PBGT/PBGT.htm) - Pattern-based GUI testing
-
-* Position: Project member (work package leader, co-submitted)
-* Line of Attention: Automating the testing phase of software applications exploiting patterns
-* Partners: University of Porto, University of Minho, TelBit
-* Dates: April 2012 - March 2015
-* Funding: Portuguese Foundation for Science and Technology (FCT, PTDC/EIA-EIA/119479/2010)
-
-### [ArchDiag](http://www.nsf.gov/awardsearch/showAward.do?AwardNumber=1116848) - Architecture-based Run-time Fault Diagnosis
-
-* Position: Co-Project Leader (with David Garlan)
-* Line of Attention: Methods and techniques for self-healing systems based on their architectures. 11
-* Partners: University of Porto, Carnegie Mellon University, NASA Jet Propulsion Laboratory
-* Dates: September 2011 - August 2014
-* Funding: National Science Foundation (NSF), United States of America
-
-### [SSaaPP](http://ssaapp.di.uminho.pt/) - Spreadsheets as a Programming Paradigm
-
-* Position: Project member
-* Line of Attention: Diagnosis of Spreadsheets, developing intuitive ways to communicate diagnostic results to end-users
-* Partners: University of Porto, University of Minho, Software Improvement Group
-* Dates: May 2005 - April 2013
-* Funding: Portuguese Foundation for Science and Technology (FCT, PTDC/EIA- CCO/108613/2008)
-
-
-### [GZoltar](http://www.gzoltar.com)
-
-* Position: Project Leader
-* Line of Attention: Contributed to the development and progress of GZoltar. He also promotes GZoltar by presenting the techniques at various venues and companies
-* Partners: University of Porto, Delft University of Technology
-* Dates: November 2009 - today
-
-### [TRADER](http://www.esi.nl/trader) - Television Related Architecture and design to Enhance Reliability
-
-* Position: Project member (PhD Student)
-* Line of Attention: Analysis and detection of imminent product failures, namely techniques for automatic error detection and diagnosis
-* Partners: NXP Semiconductors, NXP Research, Philips TASS, Philips Consumer Electronics, Delft University of Technology, Design Technology Institute/Eindhoven University of Technology, IMEC, Leiden University, Embedded Systems Institute
-* Dates: August 2005 - November 2009
-* Funding: Dutch Ministry of Economic Affairs (BSIK03021 program).
+<ul class="entries">
+<li><span class="when">2020–21</span><span class="what"><span class="t">SecurityAware</span><span class="m">Fine-grained approach to detect and patch vulnerabilities. Lead. INESC-ID, CMU. CMU Portugal / FCT.</span></span></li>
+<li><span class="when">2018–21</span><span class="what"><span class="t">FaultLocker</span><span class="m">Fault localization and repair toolkit for dependable software. Lead. INESC-ID, FCUL. FCT.</span></span></li>
+<li><span class="when">2016–</span><span class="what"><a class="t" href="http://greenlab.di.uminho.pt/">GreenSoftwareLab</a><span class="m">Towards an engineering discipline for green software. Task lead. FCT.</span></span></li>
+<li><span class="when">2015–19</span><span class="what"><a class="t" href="http://antarex.fe.up.pt">ANTAREX</a><span class="m">Autotuning and adaptivity for energy-efficient exascale HPC. Task lead. Horizon 2020.</span></span></li>
+<li><span class="when">2015–18</span><span class="what"><span class="t">ADAPT</span><span class="m">A diagnostics approach for persistent threat detection. Task lead. Galois, PARC, Edinburgh, Oregon State. DARPA.</span></span></li>
+<li><span class="when">2015–17</span><span class="what"><span class="t">AIMS2</span><span class="m">Accelerated Improvement Method Strongstep 2. Member. Portugal 2020.</span></span></li>
+<li><span class="when">2012–15</span><span class="what"><span class="t">AutoSeer</span><span class="m">Automatic generation of test oracles for software error detection. Lead. FCT.</span></span></li>
+<li><span class="when">2012–15</span><span class="what"><span class="t">PBGT</span><span class="m">Pattern-based GUI testing. Work-package lead. FCT.</span></span></li>
+<li><span class="when">2011–14</span><span class="what"><span class="t">ArchDiag</span><span class="m">Architecture-based run-time fault diagnosis. Co-lead with David Garlan. CMU, NASA JPL. NSF.</span></span></li>
+<li><span class="when">2011–13</span><span class="what"><span class="t">AIMS</span><span class="m">Accelerated Improvement Method Support. Work-package lead.</span></span></li>
+<li><span class="when">2009–13</span><span class="what"><a class="t" href="http://ssaapp.di.uminho.pt/">SSaaPP</a><span class="m">Spreadsheets as a programming paradigm: spreadsheet diagnosis. Member. FCT.</span></span></li>
+<li><span class="when">2009–</span><span class="what"><a class="t" href="http://www.gzoltar.com">GZoltar</a><span class="m">Fault localization toolset for Java. Lead. University of Porto, TU Delft.</span></span></li>
+<li><span class="when">2005–09</span><span class="what"><span class="t">TRADER</span><span class="m">Television-related architecture and design to enhance reliability. PhD work. NXP, Philips, TU Delft, ESI.</span></span></li>
+</ul>
