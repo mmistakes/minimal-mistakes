@@ -488,7 +488,11 @@
 
 			// If the user prefers reduced motion, jump to location
 			if (reduceMotion()) {
-				window.scrollTo(0, Math.floor(endLocation));
+				if (isNum) {
+					window.scrollTo(0, Math.floor(endLocation));
+				} else {
+					adjustFocus(anchor, Math.floor(endLocation), isNum);
+				}
 				return;
 			}
 
