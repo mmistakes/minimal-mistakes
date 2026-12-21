@@ -2,13 +2,13 @@
 main:
   - title: "Home"
     url: /
-  - title: "Curriculum Vitae"
-    url: /curriculumvitae/
   - title: "Research"
     url: /research/
+  - title: "News"
+    url: /news/
   - title: "Teaching"
     url: /teaching/
+  - title: "CV"
+    url: /curriculumvitae/
   - title: "Gallery"
     url: /mygallery/
-
-

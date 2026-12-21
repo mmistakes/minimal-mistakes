@@ -1,36 +1,44 @@
----
----
-
 <!doctype html>
-{% include copyright.html %}
-<html lang="{{ site.locale | replace: "_", "-" | default: "en" }}" class="no-js">
-  <head>
-    {% include head.html %}
-    {% include head/custom.html %}
-  </head>
-
-  <body class="layout--{{ page.layout | default: layout.layout }}{% if page.classes or layout.classes %}{{ page.classes | default: layout.classes | join: ' ' | prepend: ' ' }}{% endif %}" dir="{% if site.rtl %}rtl{% else %}ltr{% endif %}">
-    {% include_cached skip-links.html %}
-    {% include_cached masthead.html %}
-
-    <div class="initial-content">
-      {{ content }}
-      {% include after-content.html %}
-    </div>
-
-    {% if site.search == true %}
-      <div class="search-content">
-        {% include_cached search/search_form.html %}
-      </div>
-    {% endif %}
-
-    <div id="footer" class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include_cached footer.html %}
-      </footer>
-    </div>
-
-    {% include scripts.html %}
-  </body>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    /* Apply the saved theme before first paint (avoids a flash). */
+    document.documentElement.classList.add('js');
+    try {
+      var t = localStorage.getItem('theme');
+      if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+    } catch (e) {}
+  </script>
+  {% if page.title and page.url != '/' %}
+  <title>{{ page.title | strip_html | escape }} · {{ site.title }}</title>
+  {% else %}
+  <title>{{ site.title }} · {{ site.data.site.role }}</title>
+  {% endif %}
+  <meta name="description" content="{{ page.description | default: site.data.site.description | escape }}">
+  <meta name="theme-color" content="#07122a">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="{{ site.title }}">
+  <meta property="og:title" content="{% if page.title and page.url != '/' %}{{ page.title | strip_html | escape }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ page.description | default: site.data.site.description | escape }}">
+  <meta property="og:image" content="{{ page.image | default: site.data.site.banner.image | absolute_url }}">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="{{ page.url | absolute_url }}">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2307122a'/%3E%3Cpath d='M8 23 L16 14 L24 9' stroke='%23ffffff' stroke-width='1.6' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='8' cy='23' r='3' fill='%23f2b84b'/%3E%3Ccircle cx='16' cy='14' r='2.4' fill='%237ea2ff'/%3E%3Ccircle cx='24' cy='9' r='3' fill='%237ea2ff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+  {% feed_meta %}
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"Person","name":"{{ site.data.site.name }}","jobTitle":"{{ site.data.site.role }}","email":"mailto:{{ site.data.site.email }}","url":"{{ site.url }}","affiliation":{"@type":"Organization","name":"RPTU Kaiserslautern-Landau"},"sameAs":[{% for l in site.data.site.links %}"{{ l.url }}"{% unless forloop.last %},{% endunless %}{% endfor %}]}
+  </script>
+</head>
+<body class="{% if page.url == '/' %}is-home{% endif %}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  {% include header.html %}
+  <main id="main">
+    {{ content }}
+  </main>
+  {% include footer.html %}
+  <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
+</body>
 </html>

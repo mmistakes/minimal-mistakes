@@ -1,6 +1,7 @@
 ---
 title:  "New paper in EJOR!: A risk-averse latency location-routing problem with stochastic travel times"
 date: November 22, 2024
+image: /assets/images/EJOR-LLRPSTT-2025.png
 show_date: true
 share: false
 tag:

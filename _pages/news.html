@@ -1,10 +1,14 @@
 ---
+layout: page
 title: "News"
-layout: archive
+eyebrow: "Updates"
+intro: "New papers, preprints and occasional posts."
 permalink: /news/
-author_profile: true
+plain: true
+wide: true
 ---
-
-{% for post in site.posts %}
-  {% include archive-single.html %}
-{% endfor %}
+<div class="news-grid">
+  {% for post in site.posts %}
+    {% include post-card.html post=post %}
+  {% endfor %}
+</div>

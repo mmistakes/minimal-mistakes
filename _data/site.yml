@@ -1,0 +1,60 @@
+# Site-wide content used by the layouts and the home page.
+# Edit text here instead of touching HTML.
+
+name: "Alan Osorio-Mora"
+role: "Postdoctoral researcher"
+affiliation: "Chair of Logistics, RPTU Kaiserslautern-Landau"
+affiliation_url: "https://wiwi.rptu.de/fgs/logistik/startseite"
+email: "alan.osoriomora@rptu.de"
+description: "Alan Osorio-Mora is a postdoctoral researcher in Operations Research at RPTU Kaiserslautern-Landau, working on vehicle routing, location problems, stochastic programming and exact and metaheuristic algorithms."
+
+hero:
+  eyebrow: "Postdoctoral researcher · RPTU Kaiserslautern-Landau"
+  # Wrap the part you want highlighted in <em>...</em>
+  title: "Algorithms and models for <em>routing, location and logistics</em>"
+  lede: "I develop exact and heuristic algorithms for vehicle routing, facility location and stochastic optimization problems."
+
+# The four numbers under the hero. They are derived from the CV; edit freely.
+stats:
+  - value: 7
+    label: "Journal articles"
+  - value: 14
+    label: "Co-authors"
+  - value: 5
+    label: "Countries worked in"
+  - value: 10
+    label: "Years in research"
+
+interests:
+  - title: "Vehicle routing"
+    text: "Routing fleets of vehicles efficiently, including latency and cumulative objectives."
+  - title: "Location-routing"
+    text: "Deciding jointly where to open facilities and how to route the vehicles that serve customers."
+  - title: "Facility location"
+    text: "Hub and facility location models for freight transport and logistics networks."
+  - title: "Stochastic programming"
+    text: "Risk-averse decisions when travel times and other inputs are uncertain."
+  - title: "Exact methods"
+    text: "Mathematical models and exact algorithms for rich routing problems."
+  - title: "Metaheuristics"
+    text: "Iterated local search and hybrid methods that scale to large instances."
+
+banner:
+  image: "/assets/images/header1.jpeg"
+  caption: "Cuernos del Paine, Torres del Paine National Park, Chile"
+  eyebrow: "Beyond academia"
+  title: "Occasional posts about my interests and activities outside research."
+
+links:
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ"
+  - label: "ORCID"
+    url: "https://orcid.org/0000-0002-2040-5959"
+  - label: "GitHub"
+    url: "https://github.com/aoso-mora"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/alanosoriomora"
+  - label: "Instagram"
+    url: "https://www.instagram.com/aosorio.m"
+  - label: "X / Twitter"
+    url: "https://x.com/alanosoriomora"

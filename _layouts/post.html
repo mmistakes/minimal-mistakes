@@ -1,0 +1,19 @@
+---
+layout: default
+---
+<article class="wrap wrap--narrow post">
+  <header class="post__head">
+    <p class="eyebrow"><a href="{{ '/news/' | relative_url }}">News</a></p>
+    <h1 class="post__title">{{ page.title }}</h1>
+    <p class="meta">
+      <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{{ page.date | date: "%B %-d, %Y" }}</time>
+      {% for t in page.tag %}<span class="pill">{{ t }}</span>{% endfor %}
+    </p>
+  </header>
+  <div class="prose">
+    {{ content }}
+  </div>
+  <footer class="post__foot">
+    <a class="btn btn--ghost" href="{{ '/news/' | relative_url }}"><span aria-hidden="true">←</span> All news</a>
+  </footer>
+</article>

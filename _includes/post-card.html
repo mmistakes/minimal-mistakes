@@ -1,0 +1,14 @@
+<article class="news-card reveal">
+  <a class="news-card__media" href="{{ include.post.url | relative_url }}" tabindex="-1" aria-hidden="true">
+    {% if include.post.image %}<img src="{{ include.post.image | relative_url }}" alt="" loading="lazy">{% endif %}
+  </a>
+  <div class="news-card__body">
+    <p class="meta">
+      <time datetime="{{ include.post.date | date: '%Y-%m-%d' }}">{{ include.post.date | date: "%b %-d, %Y" }}</time>
+      {% for t in include.post.tag limit:1 %}<span class="pill">{{ t }}</span>{% endfor %}
+    </p>
+    <h3 class="news-card__title"><a href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a></h3>
+    <p class="news-card__text">{{ include.post.excerpt | strip_html | strip_newlines | truncate: 150 }}</p>
+    <a class="link-arrow" href="{{ include.post.url | relative_url }}">Read more</a>
+  </div>
+</article>

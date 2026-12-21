@@ -1,0 +1,32 @@
+<header class="site-header" id="top">
+  <div class="wrap site-header__inner">
+    <a class="brand" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} – home">
+      <svg class="brand__mark" viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="currentColor" opacity=".1"/>
+        <path d="M8 23 L16 14 L24 9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="8" cy="23" r="3" fill="var(--accent-2)"/>
+        <circle cx="16" cy="14" r="2.3" fill="var(--accent)"/>
+        <circle cx="24" cy="9" r="3" fill="var(--accent)"/>
+      </svg>
+      <span class="brand__name">{{ site.data.site.name }}</span>
+    </a>
+
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <ul>
+        {% for item in site.data.navigation.main %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url or page.layout == 'post' and item.url == '/news/' %} aria-current="page"{% endif %}>{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    </nav>
+
+    <div class="site-header__tools">
+      <button class="icon-btn" id="theme-toggle" type="button" aria-label="Switch between light and dark mode">
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5.3 5.3l1.7 1.7M17 17l1.7 1.7M18.7 5.3 17 7M7 17l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="icon-btn nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path class="nav-toggle__a" d="M4 8h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path class="nav-toggle__b" d="M4 16h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>

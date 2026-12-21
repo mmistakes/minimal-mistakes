@@ -1,6 +1,7 @@
 ---
 title:  "New paper in ITOR!: Effective metaheuristics for the latency location routing problem"
 date: March 29, 2023
+image: /assets/images/ITOR-SAVND-2023.png
 show_date: true
 share: false
 tag:

@@ -1,12 +1,9 @@
 ---
-layout: single
+layout: page
 title: "Curriculum Vitae"
 permalink: /curriculumvitae/
-author_profile: true
+hide_title: true
 toc: true
-toc_label: "Contents"
-toc_sticky: true
-classes: wide
 ---
 
 <div class="cv-header">
@@ -277,15 +274,3 @@ English · Spanish · Italian
   <p>Chair of Logistics, RPTU Kaiserslautern-Landau, Germany</p>
   <p><a href="mailto:gschwind@rptu.de">gschwind@rptu.de</a></p>
 </div>
-
-
-
-
-<script>
-document.addEventListener("DOMContentLoaded", function () {
-  document.querySelectorAll(".page__content a").forEach(function (link) {
-    link.setAttribute("target", "_blank");
-    link.setAttribute("rel", "noopener noreferrer");
-  });
-});
-</script>

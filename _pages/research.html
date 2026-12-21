@@ -1,0 +1,30 @@
+---
+layout: page
+title: "Research"
+eyebrow: "Publications"
+intro: "Journal articles and preprints on vehicle routing, location-routing and logistics optimization."
+permalink: /research/
+plain: true
+wide: true
+---
+<p class="muted">If some file is not available please send me an email to <a href="mailto:{{ site.data.site.email }}">{{ site.data.site.email }}</a>.</p>
+
+<section class="pub-group" aria-labelledby="journal-h">
+  <h2 class="pub-group__title" id="journal-h">Journal articles <span class="pub-group__count">{{ site.data.publications.journal | size }}</span></h2>
+  <div class="pub-list">
+    {% for pub in site.data.publications.journal %}
+      {% include publication.html pub=pub %}
+    {% endfor %}
+  </div>
+</section>
+
+<section class="pub-group" aria-labelledby="preprint-h">
+  <h2 class="pub-group__title" id="preprint-h">Preprints <span class="pub-group__count">{{ site.data.publications.preprints | size }}</span></h2>
+  <div class="pub-list">
+    {% for pub in site.data.publications.preprints %}
+      {% include publication.html pub=pub %}
+    {% endfor %}
+  </div>
+</section>
+
+<p class="muted" style="margin-top: 3rem;">The full list, with talks, is in my <a href="{{ '/curriculumvitae/' | relative_url }}">CV</a>, and on <a href="https://scholar.google.com/citations?hl=en&amp;user=yw4L-DQAAAAJ">Google Scholar</a>.</p>

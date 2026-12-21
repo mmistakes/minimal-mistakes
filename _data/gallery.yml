@@ -1,0 +1,7 @@
+# Photos shown on /mygallery/.
+# Add a photo: upload it to assets/images/ and copy one block below.
+# (The old page only held one real photo repeated as placeholders, so only that
+# photo is listed here.)
+- image: "/assets/images/header1.jpeg"
+  title: "Cuernos del Paine"
+  caption: "Torres del Paine National Park, Chile"

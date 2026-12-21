@@ -1,0 +1,23 @@
+---
+layout: page
+title: "Gallery"
+eyebrow: "Beyond research"
+intro: "A few photos from places and moments outside the office."
+permalink: /mygallery/
+plain: true
+wide: true
+---
+<div class="gallery">
+  {% for g in site.data.gallery %}
+  <button class="gallery__item reveal" type="button" data-full="{{ g.image | relative_url }}" data-title="{{ g.title | escape }}" data-caption="{{ g.caption | escape }}">
+    <img src="{{ g.image | relative_url }}" alt="{{ g.title | escape }}" loading="lazy">
+    <span class="gallery__cap"><strong>{{ g.title }}</strong><span>{{ g.caption }}</span></span>
+  </button>
+  {% endfor %}
+</div>
+
+<dialog class="lightbox" id="lightbox" aria-label="Photo viewer">
+  <button class="lightbox__close" type="button" aria-label="Close">×</button>
+  <img alt="">
+  <p></p>
+</dialog>

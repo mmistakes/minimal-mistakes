@@ -1,0 +1,15 @@
+<article class="pub reveal">
+  <a class="pub__cover" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer" aria-label="Open the paper: {{ include.pub.title | escape }}" tabindex="-1">
+    {% if include.pub.image and include.pub.image != "" %}
+    <img src="{{ include.pub.image | relative_url }}" alt="Cover of {{ include.pub.venue | escape }}" loading="lazy" width="112" height="150">
+    {% else %}
+    <span class="pub__tile" aria-hidden="true"><span>{{ include.pub.abbr }}</span></span>
+    {% endif %}
+  </a>
+  <div class="pub__body">
+    <p class="pub__meta"><span class="pub__year">{{ include.pub.year }}</span><span class="pub__venue">{{ include.pub.venue }}</span>{% if include.pub.details and include.pub.details != "" %}<span class="pub__details">{{ include.pub.details }}</span>{% endif %}</p>
+    <h3 class="pub__title"><a href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{{ include.pub.title }}</a></h3>
+    <p class="pub__authors">{% for a in include.pub.authors %}{% if a.url %}<a href="{{ a.url }}" target="_blank" rel="noopener noreferrer"{% if a.me %} class="is-me"{% endif %}>{{ a.name }}</a>{% else %}<span{% if a.me %} class="is-me"{% endif %}>{{ a.name }}</span>{% endif %}{% if forloop.last %}{% elsif forloop.rindex == 2 %} &amp; {% else %}, {% endif %}{% endfor %}</p>
+    <a class="link-arrow pub__link" href="{{ include.pub.url }}" target="_blank" rel="noopener noreferrer">{% if include.pub.venue == "Preprint" %}Read the preprint{% else %}Read the paper{% endif %}</a>
+  </div>
+</article>

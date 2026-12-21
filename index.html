@@ -1,45 +1,152 @@
 ---
-layout: home
-author_profile: true
-title: Welcome!
-classes: wide
-toc: true
-header:
-  overlay_image: /assets/images/header1.jpeg
-  caption: "Cuernos del Paine - Parque Nacional Torres del Paine, Chile"
-  actions:
-    - label: "Follow my updates:"
-      url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ"
+layout: default
+permalink: /
 ---
+{% assign s = site.data.site %}
 
+<!-- Hero -->
+<section class="hero">
+  <div class="hero__bg" aria-hidden="true"></div>
+  <div class="wrap hero__grid">
+    <div class="hero__text">
+      <p class="eyebrow reveal">{{ s.hero.eyebrow }}</p>
+      <h1 class="hero__title reveal">{{ s.hero.title }}</h1>
+      <p class="hero__lede reveal">{{ s.hero.lede }}</p>
+      <div class="hero__cta reveal">
+        <a class="btn btn--primary" href="{{ '/research/' | relative_url }}">Read my research</a>
+        <a class="btn btn--ghost" href="{{ '/assets/documents/curriculum_vitae_AOM.pdf' | relative_url }}" target="_blank" rel="noopener">Download CV <span aria-hidden="true">↓</span></a>
+      </div>
+    </div>
 
-<body>
-  
-<header>
-  <h1>About Me</h1>
-   <p style="font-size: 0.8em;"> 
+    <div class="hero__visual reveal">
+      <svg class="hero__net" viewBox="0 0 520 620" aria-hidden="true" focusable="false">
+        <path class="route route--a" d="M260 330 L205 70 L405 100 L485 250 L260 330"/>
+        <path class="route route--b" d="M260 330 L45 320 L65 130 L205 70"/>
+        <path class="route route--c" d="M260 330 L110 500 L300 565 L450 440 L260 330"/>
+        <g class="nodes">
+          <circle cx="205" cy="70" r="7"/><circle cx="405" cy="100" r="7"/><circle cx="485" cy="250" r="7"/>
+          <circle cx="45" cy="320" r="7"/><circle cx="65" cy="130" r="7"/>
+          <circle cx="110" cy="500" r="7"/><circle cx="300" cy="565" r="7"/><circle cx="450" cy="440" r="7"/>
+          <rect class="depot" x="248" y="318" width="24" height="24" rx="5"/>
+        </g>
+      </svg>
+      <figure class="portrait">
+        <img src="{{ '/assets/images/alan-portrait.jpg' | relative_url }}" alt="Portrait of {{ s.name }}" width="800" height="1000" fetchpriority="high">
+      </figure>
+      <span class="float-chip float-chip--a">Chair of Logistics · RPTU</span>
+      <span class="float-chip float-chip--b">EUROYoung board</span>
+    </div>
+  </div>
+</section>
 
-    I'm a postdoc researcher at <a href="https://wiwi.rptu.de/fgs/logistik/startseite" title="logisticsRPTU"> the Chair of Logistics in the Department of Business and Economics of the RPTU Kaiserslautern-Landau</a>    
-    My research focuses on <b>Operations Research</b>, particularly
-    Vehicle Routing Problems, Facility Location, Exact and Metaheuristic Algorithms,
-    and Stochastic Programming.
-     
-    I am also a member of the board of <a href="https://euroyoung.eu/" title="EURO">EUROYoung</a>.    
-</p>
-</header>
+<!-- Numbers -->
+<section class="stats" aria-label="At a glance">
+  <div class="wrap stats__grid">
+    {% for st in s.stats %}
+    <div class="stat reveal">
+      <span class="stat__value" data-count="{{ st.value }}">{{ st.value }}</span>
+      <span class="stat__label">{{ st.label }}</span>
+    </div>
+    {% endfor %}
+  </div>
+</section>
 
-  
-<header>
-  <h1>This Blog</h1>
-   <p style="font-size: 0.8em;"> 
-    This website brings together resources related to my research,
-    including publications, preprints, computational codes, presentations, and talks.
-    You will also find occasional posts about my interests and activities beyond academia.
-</p>
-</header>
+<!-- About -->
+<section class="section" id="about">
+  <div class="wrap about">
+    <div class="about__head reveal">
+      <p class="eyebrow">About me</p>
+      <h2 class="section__title">Operations Research, <em>from theory to the road</em></h2>
+    </div>
+    <div class="about__text reveal">
+      <p>I'm a postdoc researcher at <a href="{{ s.affiliation_url }}" target="_blank" rel="noopener">the Chair of Logistics in the Department of Business and Economics of the RPTU Kaiserslautern-Landau</a>. My research focuses on <strong>Operations Research</strong>, particularly Vehicle Routing Problems, Facility Location, Exact and Metaheuristic Algorithms, and Stochastic Programming. I am also a member of the board of <a href="https://euroyoung.eu/" target="_blank" rel="noopener">EUROYoung</a>.</p>
+      <p>This website brings together resources related to my research, including publications, preprints, computational codes, presentations, and talks. You will also find occasional posts about my interests and activities beyond academia.</p>
+    </div>
+  </div>
+</section>
 
-  
+<!-- Research interests -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow">Research</p>
+        <h2 class="section__title">What I work on</h2>
+      </div>
+    </div>
+    <div class="cards">
+      {% for i in s.interests %}
+      <article class="card interest reveal">
+        <span class="interest__n">{% if forloop.index < 10 %}0{% endif %}{{ forloop.index }}</span>
+        <h3>{{ i.title }}</h3>
+        <p>{{ i.text }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
+<!-- Selected publications -->
+<section class="section" id="publications">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow">Publications</p>
+        <h2 class="section__title">Recent journal articles</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/research/' | relative_url }}">All publications</a>
+    </div>
+    <div class="pub-list">
+      {% for pub in site.data.publications.journal limit:3 %}
+        {% include publication.html pub=pub %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
+<!-- News -->
+<section class="section section--tint">
+  <div class="wrap">
+    <div class="section__head reveal">
+      <div>
+        <p class="eyebrow">News</p>
+        <h2 class="section__title">Latest updates</h2>
+      </div>
+      <a class="link-arrow" href="{{ '/news/' | relative_url }}">All news</a>
+    </div>
+    <div class="news-grid">
+      {% for post in site.posts limit:3 %}
+        {% include post-card.html post=post %}
+      {% endfor %}
+    </div>
+  </div>
+</section>
 
-</body>
+<!-- Banner -->
+<section class="banner">
+  <img class="banner__img" src="{{ s.banner.image | relative_url }}" alt="" loading="lazy">
+  <div class="wrap banner__inner reveal">
+    <p class="eyebrow eyebrow--light">{{ s.banner.eyebrow }}</p>
+    <p class="banner__title">{{ s.banner.title }}</p>
+    <p class="banner__caption">{{ s.banner.caption }}</p>
+  </div>
+</section>
+
+<!-- Contact -->
+<section class="section">
+  <div class="wrap">
+    <div class="cta reveal">
+      <div>
+        <p class="eyebrow eyebrow--light">Get in touch</p>
+        <h2 class="cta__title">Interested in collaborating, or missing a paper?</h2>
+        <p class="cta__text">If some file is not available, please send me an email.</p>
+      </div>
+      <div class="cta__actions">
+        <a class="btn btn--light" href="mailto:{{ s.email }}">{{ s.email }}</a>
+        <ul class="cta__links">
+          {% for l in s.links limit:3 %}<li><a href="{{ l.url }}" target="_blank" rel="me noopener">{{ l.label }}</a></li>{% endfor %}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

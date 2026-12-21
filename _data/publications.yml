@@ -1,0 +1,111 @@
+# Publications shown on /research/ and (the first three journal articles) on the home page.
+#
+# To add a paper, copy one block, paste it at the TOP of its list, and edit it.
+#   image : optional journal cover in /assets/images/. If you leave it out, a
+#           typographic tile with `abbr` is shown instead.
+#   me: true marks your own name (shown in bold).
+#   url on an author links to their Google Scholar profile (optional).
+
+journal:
+  - year: 2026
+    title: "The latency location-or-routing problem"
+    venue: "Transportation Research Part E: Logistics and Transportation Review"
+    abbr: "TRE"
+    details: "105280"
+    url: "https://www.sciencedirect.com/science/article/pii/S1366554526006186?via%3Dihub"
+    image: "/assets/images/TRE.jpg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Álvarez-Miranda, E.", url: "https://scholar.google.com/citations?user=9XlvJEIAAAAJ&hl=en" }
+      - { name: "Saldanha-da-Gama, F.", url: "https://scholar.google.com/citations?user=NPDmx4MAAAAJ&hl=en" }
+
+  - year: 2026
+    title: "Exact methods for the cumulative capacitated vehicle routing problem with time windows"
+    venue: "Networks"
+    abbr: "Networks"
+    details: ""
+    url: "https://onlinelibrary.wiley.com/doi/10.1002/net.70065"
+    image: "/assets/images/NET.jpg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Gschwind, T.", url: "https://scholar.google.com/citations?user=fpO-bEkAAAAJ&hl=en" }
+
+  - year: 2025
+    title: "A risk-averse latency location-routing problem with stochastic travel times"
+    venue: "European Journal of Operational Research"
+    abbr: "EJOR"
+    details: "321 (3), 837-850"
+    url: "https://www.sciencedirect.com/science/article/pii/S0377221724008440?via%3Dihub"
+    image: "/assets/images/EJOR.jpg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Saldanha-da-Gama, F.", url: "https://scholar.google.com/citations?user=NPDmx4MAAAAJ&hl=en" }
+      - { name: "Toth, P.", url: "https://scholar.google.com/citations?user=2IPL4XIAAAAJ&hl=en" }
+
+  - year: 2023
+    title: "An iterated local search algorithm for latency vehicle routing problems with multiple depots"
+    venue: "Computers & Operations Research"
+    abbr: "COR"
+    details: "158, 106293"
+    url: "https://www.sciencedirect.com/science/article/pii/S0305054823001570"
+    image: "/assets/images/CAOR.jpeg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Escobar, J. W.", url: "https://scholar.google.com/citations?user=RfTG9iIAAAAJ&hl=en" }
+      - { name: "Toth, P.", url: "https://scholar.google.com/citations?user=2IPL4XIAAAAJ&hl=en" }
+
+  - year: 2023
+    title: "Effective metaheuristics for the latency location routing problem"
+    venue: "International Transactions in Operational Research"
+    abbr: "ITOR"
+    details: "30 (6), 3801-3832"
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1111/itor.13294"
+    image: "/assets/images/ITOR.jpeg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Rey, C.", url: "https://scholar.google.com/citations?user=_VU2AugAAAAJ&hl=en" }
+      - { name: "Toth, P.", url: "https://scholar.google.com/citations?user=2IPL4XIAAAAJ&hl=en" }
+      - { name: "Vigo, D.", url: "https://scholar.google.com/citations?user=2kk8d_AAAAAJ&hl=en" }
+
+  # The two entries below come from your CV (they were not on the old Research
+  # page) and have no cover image yet. Delete a block if you do not want it here.
+  - year: 2021
+    title: "The multi-depot cumulative vehicle routing problem with mandatory visit times and minimum delayed latency"
+    venue: "IEEE Access"
+    abbr: "IEEE Access"
+    details: "9, 27210-27225"
+    url: "https://ieeexplore.ieee.org/abstract/document/9350647"
+    image: ""
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Soto-Bustos, M." }
+      - { name: "Gatica, G." }
+      - { name: "Palominos, P." }
+      - { name: "Linfati, R." }
+
+  - year: 2020
+    title: "Multimodal capacitated hub location problems with multi-commodities: An application in freight transport"
+    venue: "Journal of Advanced Transportation"
+    abbr: "J. Adv. Transp."
+    details: "2020 (1), 2431763"
+    url: "https://onlinelibrary.wiley.com/doi/full/10.1155/2020/2431763"
+    image: ""
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Núñez-Cerda, F." }
+      - { name: "Gatica, G." }
+      - { name: "Linfati, R." }
+
+preprints:
+  - year: 2025
+    title: "The Cumulative Location Routing Problem: Algorithms and Models"
+    venue: "Preprint"
+    abbr: "Preprint"
+    details: ""
+    url: "https://wiwi.rptu.de/fileadmin/logistik.wiwi.uni-kl.de/publikationen/Artikel/L-2025_01.R1.pdf"
+    image: "/assets/images/preprint.jpg"
+    authors:
+      - { name: "Osorio-Mora, A.", url: "https://scholar.google.com/citations?hl=en&user=yw4L-DQAAAAJ", me: true }
+      - { name: "Campuzano, G.", url: "https://scholar.google.com/citations?hl=en&user=-CglgGAAAAAJ" }
+      - { name: "Lalla-Ruiz, E.", url: "https://scholar.google.com/citations?user=Y4cOc34AAAAJ&hl=en" }
+      - { name: "Gschwind, T.", url: "https://scholar.google.com/citations?user=fpO-bEkAAAAJ&hl=en" }

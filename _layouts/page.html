@@ -1,0 +1,29 @@
+---
+layout: default
+---
+{% unless page.hide_title %}
+<section class="page-hero">
+  <div class="wrap">
+    {% if page.eyebrow %}<p class="eyebrow">{{ page.eyebrow }}</p>{% endif %}
+    <h1 class="page-hero__title">{{ page.title }}</h1>
+    {% if page.intro %}<p class="lede">{{ page.intro }}</p>{% endif %}
+  </div>
+</section>
+{% endunless %}
+<div class="wrap page-body{% if page.hide_title %} page-body--top{% endif %}">
+  {% if page.toc %}
+  <div class="with-toc">
+    <aside class="toc" aria-label="On this page">
+      <p class="toc__title">On this page</p>
+      <ol class="toc__list" id="toc-list"></ol>
+    </aside>
+    <div class="prose prose--wide" data-toc-source>
+      {{ content }}
+    </div>
+  </div>
+  {% else %}
+  <div class="{% if page.plain %}plain{% else %}prose{% endif %}{% if page.wide %} prose--wide{% endif %}">
+    {{ content }}
+  </div>
+  {% endif %}
+</div>

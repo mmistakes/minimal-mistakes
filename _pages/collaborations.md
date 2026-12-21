@@ -1,16 +1,13 @@
 ---
-layout: single
+layout: page
 title: "Research Collaborations"
+eyebrow: "Network"
+intro: "Explore my academic affiliations and research collaborations."
 permalink: /collaborations/
-author_profile: true
-toc: true
-toc_label: "Contents"
-toc_sticky: true
-classes: wide
+plain: true
+wide: true
 ---
 
-
-Explore my academic affiliations and research collaborations.
 
 <div class="research-dashboard">
   <h2>Global Research Collaborations</h2>
