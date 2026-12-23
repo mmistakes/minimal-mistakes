@@ -21,6 +21,15 @@
   border-radius: $border-radius;
   box-shadow: 0 1px 1px rgba($notice-color, 0.25);
 
+  > h1:first-child,
+  > h2:first-child,
+  > h3:first-child,
+  > h5:first-child,
+  > h6:first-child {
+    /* remove space above a headline that starts the notice*/
+    margin-top: 0;
+  }
+
   h4 {
     margin-top: 0 !important; /* override*/
     margin-bottom: 0.75em;
