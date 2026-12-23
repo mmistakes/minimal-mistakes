@@ -306,21 +306,21 @@ $base0f: #00f769;
 
 ```scss
 /* neon syntax highlighting (base16) */
-$base00: #ffffff;
-$base01: #e0e0e0;
-$base02: #d0d0d0;
-$base03: #b0b0b0;
-$base04: #000000;
-$base05: #101010;
-$base06: #151515;
-$base07: #202020;
+$base00: #110e0e;
+$base01: #231f1f;
+$base02: #363131;
+$base03: #6b6565;
+$base04: #b0b0b0;
+$base05: #d0d0d0;
+$base06: #e0e0e0;
+$base07: #ffffff;
 $base08: #ff0086;
 $base09: #fd8900;
 $base0a: #aba800;
 $base0b: #00c918;
 $base0c: #1faaaa;
 $base0d: #3777e6;
-$base0e: #ad00a1;
+$base0e: #c447bb;
 $base0f: #cc6633;
 ```
 
@@ -330,22 +330,22 @@ $base0f: #cc6633;
 
 ```scss
 /* plum syntax highlighting (base16) */
-$base00: #ffffff;
-$base01: #e0e0e0;
-$base02: #d0d0d0;
-$base03: #b0b0b0;
-$base04: #000000;
-$base05: #101010;
-$base06: #151515;
-$base07: #202020;
-$base08: #ff0086;
+$base00: #461165;
+$base01: #55237a;
+$base02: #65358c;
+$base03: #8a63aa;
+$base04: #b0b0b0;
+$base05: #d0d0d0;
+$base06: #e0e0e0;
+$base07: #ffffff;
+$base08: #ff4fac;
 $base09: #fd8900;
 $base0a: #aba800;
 $base0b: #00c918;
 $base0c: #1faaaa;
-$base0d: #3777e6;
-$base0e: #ad00a1;
-$base0f: #cc6633;
+$base0d: #6194eb;
+$base0e: #d170ca;
+$base0f: #d47e54;
 ```
 
 ##### Sunrise
