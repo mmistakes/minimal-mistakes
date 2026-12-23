@@ -21,6 +21,22 @@
     max-width: $x-large;
   }
 
+  @include breakpoint($large) {
+    /* #main starts at the same height, keep the links above it*/
+    position: relative;
+    z-index: 1;
+
+    /* undo the clearfixes so the sidebar floats up next to the breadcrumbs*/
+    &::after {
+      content: none;
+    }
+
+    & + #main,
+    & + #main .sidebar {
+      clear: none;
+    }
+  }
+
   ol {
     padding: 0;
     list-style: none;
@@ -28,6 +44,7 @@
 
     @include breakpoint($large) {
       float: inline-end;
+      margin-bottom: 0;
       width: calc(100% - #{$right-sidebar-width-narrow});
     }
 
